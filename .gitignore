@@ -16,3 +16,21 @@ artifacts/
 .grok/references/
 .grok/skills/
 .grok/preview.log
+
+# --- secrets (managed by repo-guardian) ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+.secrets
+secrets.json
+credentials.json
+# --- local/tooling noise ---
+Thumbs.db
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
