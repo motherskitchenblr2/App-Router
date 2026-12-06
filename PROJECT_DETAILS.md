@@ -7,8 +7,11 @@
 
 ---
 
-**Upgrade plan:** [UPGRADE_PLAN.md](UPGRADE_PLAN.md) — 82 planned features,
-with what this audit already shipped.
+**Master TODO:** [TODO.md](TODO.md) — 136 planned features (33 P0 / 66 P1 /
+37 P2) with acceptance checks, priorities, and phases.
+
+**Audit record:** [UPGRADE_PLAN.md](UPGRADE_PLAN.md) — what the security and
+reliability audit already shipped.
 
 ## 1. All URLs
 
