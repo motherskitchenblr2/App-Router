@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import type { ChatMessage } from "@/lib/ai/types";
+import { replaceMessagesQuery } from "../../../scripts/replace-messages-sql.mjs";
 
 interface ConversationRow {
   id: string;
@@ -74,16 +75,12 @@ export const replaceMessages = createServerFn({ method: "POST" })
     const sql = await getSql();
     const conv = await sql`select id from conversations where id = ${data.conversationId} and user_id = ${context.userId}`;
     if (conv.length === 0) return;
-    // One statement, so the delete and re-insert commit together on both pg and
-    // PGLite — a failure can never leave the conversation empty. An empty array
-    // inserts no rows, so it doubles as "clear the thread".
-    await sql.query(
-      `with removed as (delete from messages where conversation_id = $1 and user_id = $2)
-       insert into messages (id, conversation_id, user_id, role, content)
-       select gen_random_uuid()::text, $1, $2, m->>'role', m->>'content'
-       from jsonb_array_elements($3::jsonb) m`,
-      [data.conversationId, context.userId, JSON.stringify(data.messages)],
+    const { text, params } = replaceMessagesQuery(
+      data.conversationId,
+      context.userId,
+      data.messages,
     );
+    await sql.query(text, params);
     await sql`update conversations set updated_at = now(), title = case when title = 'New conversation' and ${data.messages.length} > 1 then left(${data.messages[1]?.content ?? ""}, 60) else title end where id = ${data.conversationId} and user_id = ${context.userId}`;
   });
 
