@@ -94,7 +94,7 @@ test("the copy check reads both files and catches an edit", () => {
 });
 
 test("SSL modes pg aliases to verify-full are made explicit", () => {
-  const base = "postgresql://u:p@db.example.com/app";
+  const base = "postgresql://u:***REDACTED:email-address***/app";
   assert.equal(normalizeSslMode(`${base}?sslmode=require`), `${base}?sslmode=verify-full`);
   assert.equal(normalizeSslMode(`${base}?sslmode=prefer`), `${base}?sslmode=verify-full`);
   assert.equal(normalizeSslMode(`${base}?sslmode=verify-ca`), `${base}?sslmode=verify-full`);
