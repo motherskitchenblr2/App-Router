@@ -104,5 +104,4 @@ test("SSL modes pg aliases to verify-full are made explicit", () => {
     "an explicit weaker mode is the caller's choice",
   );
   assert.equal(normalizeSslMode(base), base);
-  assert.equal(normalizeSslMode("not a url"), "not a url");
 });

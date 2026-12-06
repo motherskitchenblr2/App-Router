@@ -28,12 +28,8 @@ function takeCallSlot(userId: string): boolean {
   const recent = (callLog.get(userId) ?? []).filter(
     (at) => now - at < RATE_LIMIT_WINDOW_MS,
   );
-  if (recent.length >= RATE_LIMIT_MAX_CALLS) {
-    callLog.set(userId, recent);
-    return false;
-  }
-  recent.push(now);
-  callLog.set(userId, recent);
+  if (recent.length >= RATE_LIMIT_MAX_CALLS) return false;
+  callLog.set(userId, [...recent, now]);
   return true;
 }
 

@@ -24,11 +24,8 @@ export const dbSource: DbSource = databaseUrl ? "neon" : "pglite";
  * shared SSL normalizer (`scripts/pg-ssl.mjs`) keeps build and runtime logs free
  * of `pg`'s verify-full alias warning.
  */
-export function pgPoolConfig(): { connectionString: string } {
-  if (!databaseUrl) {
-    throw new Error("pgPoolConfig() requires DATABASE_URL");
-  }
-  return { connectionString: normalizeSslMode(databaseUrl) };
+export function pgPoolConfig(url: string): { connectionString: string } {
+  return { connectionString: normalizeSslMode(url) };
 }
 
 /**
@@ -106,7 +103,7 @@ function createNeonSql(): Promise<Sql> {
     types.setTypeParser(OID_INT8, Number);
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool(pgPoolConfig());
+    const pool = new Pool(pgPoolConfig(databaseUrl as string));
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];

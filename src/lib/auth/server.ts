@@ -148,7 +148,7 @@ const grokUserInfoUrl = `${issuerBase}/api/auth/oauth2/userinfo`;
 // app pool's normalized connection options (`pgPoolConfig`), so SSL mode and
 // host are identical.
 const database = databaseUrl
-  ? new Pool(pgPoolConfig())
+  ? new Pool(pgPoolConfig(databaseUrl))
   : { dialect: pgliteDialect(() => getPglite()), type: "postgres" as const };
 
 /** Session token cookie name — also read by the live-preview popup completion page. */
