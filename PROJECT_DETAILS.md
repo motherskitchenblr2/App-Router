@@ -7,6 +7,9 @@
 
 ---
 
+**Upgrade plan:** [UPGRADE_PLAN.md](UPGRADE_PLAN.md) — 82 planned features,
+with what this audit already shipped.
+
 ## 1. All URLs
 
 ### Public
