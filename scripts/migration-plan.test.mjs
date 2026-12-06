@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { normalizeSslMode } from "./pg-ssl.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -90,4 +91,18 @@ test("the copy check reads both files and catches an edit", () => {
   writeFileSync(join(root, "migrations", AUTH_MIGRATION), "create table t (x int);\n");
   const drifted = authSchemaCopy(root);
   assert.notEqual(drifted.copy, drifted.source);
+});
+
+test("SSL modes pg aliases to verify-full are made explicit", () => {
+  const base = "postgresql://u:p@db.example.com/app";
+  assert.equal(normalizeSslMode(`${base}?sslmode=require`), `${base}?sslmode=verify-full`);
+  assert.equal(normalizeSslMode(`${base}?sslmode=prefer`), `${base}?sslmode=verify-full`);
+  assert.equal(normalizeSslMode(`${base}?sslmode=verify-ca`), `${base}?sslmode=verify-full`);
+  assert.equal(
+    normalizeSslMode(`${base}?sslmode=disable`),
+    `${base}?sslmode=disable`,
+    "an explicit weaker mode is the caller's choice",
+  );
+  assert.equal(normalizeSslMode(base), base);
+  assert.equal(normalizeSslMode("not a url"), "not a url");
 });

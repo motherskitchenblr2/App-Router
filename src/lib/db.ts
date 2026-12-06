@@ -1,4 +1,5 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
+import { normalizeSslMode } from "../../scripts/pg-ssl.mjs";
 
 /** Which database backend is active. */
 export type DbSource = "neon" | "pglite";
@@ -19,25 +20,10 @@ const databaseUrl =
 export const dbSource: DbSource = databaseUrl ? "neon" : "pglite";
 
 /**
- * `pg` 8 aliases `sslmode=prefer|require|verify-ca` to `verify-full` (stricter
- * than the name suggests) and logs a SECURITY WARNING on every connection.
- * Make the effective mode explicit so production logs stay clean and the
- * behaviour is the one actually in force.
+ * Connection options shared by every `pg` consumer (app + Better Auth). The
+ * shared SSL normalizer (`scripts/pg-ssl.mjs`) keeps build and runtime logs free
+ * of `pg`'s verify-full alias warning.
  */
-function normalizeSslMode(url: string): string {
-  try {
-    const parsed = new URL(url);
-    const mode = parsed.searchParams.get("sslmode");
-    if (mode === "prefer" || mode === "require" || mode === "verify-ca") {
-      parsed.searchParams.set("sslmode", "verify-full");
-    }
-    return parsed.toString();
-  } catch {
-    return url;
-  }
-}
-
-/** Connection options shared by every `pg` consumer (app + Better Auth). */
 export function pgPoolConfig(): { connectionString: string } {
   if (!databaseUrl) {
     throw new Error("pgPoolConfig() requires DATABASE_URL");
