@@ -60,7 +60,7 @@ Every push to `master` auto-deploys (Vercel Git integration,
 | **Stack** | React 19 · TanStack Start/Router/Query · Vite · Tailwind v4 · zustand · TypeScript |
 | **AI backend** | Ollama · OpenAI-compatible servers · in-browser WebGPU · xAI (paid, opt-in only) |
 | **Models installed** | `deepseek-r1:1.5b`, `qwen2.5-coder:1.5b` (local Ollama) |
-| **Auth** | Better Auth — **ON in production** (`VITE_AUTH_ENABLED=true` project env), **OFF locally** (`.grok/app-env.json`) |
+| **Auth** | **OFF everywhere** (`VITE_AUTH_ENABLED=false` in Production and Preview). Better Auth code stays wired but unused; all visitors share one prototype workspace. |
 | **Database** | Postgres (Neon) in production · in-memory PGLite locally |
 | **License** | None declared |
 
@@ -231,8 +231,8 @@ QA entry points: `node scripts/qa-e2e.mjs` (29 interactive checks),
 
 | Setting | Local dev | Production (Vercel) |
 | --- | --- | --- |
-| `VITE_AUTH_ENABLED` | `false` (`.grok/app-env.json`, local only) | `true` (project env, plain, targets production+preview) |
-| Database | In-memory PGLite (resets when the dev server restarts) | Postgres, `DATABASE_URL` injected by the platform |
+| `VITE_AUTH_ENABLED` | `false` (`.grok/app-env.json`, local only) | `false` (project env, targets production+preview) — no sign-in gate |
+| Database | PGLite WASM fallback (resets when the dev server restarts) | Postgres when `DATABASE_URL` is injected; PGLite fallback otherwise |
 | `.env` file | Never created — the platform injects secrets | Same |
 
 Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
@@ -250,7 +250,7 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 | `qa-interactive.mjs` | ✅ 0 contrast failures, desktop + mobile viewports |
 | `browser-smoke.mjs` (dev) | ✅ clean console, visible content both viewports |
 | `browser-smoke.mjs` (built preview) | ✅ `divergesFromBaseline: false`, 0 errors |
-| Production deploy check | ✅ anonymous visitor → `/login` renders sign-in with 2 provider buttons, auth-off markers gone, title `opencode`, 0 console errors |
+| Production deploy check | ✅ anonymous visitor lands straight in the app (no sign-in gate), `/login` auto-redirects, title `App Router`, 0 console errors |
 
 ### Screenshots (`docs/images/`)
 
@@ -263,7 +263,6 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 | ![Settings light](docs/images/settings-light.png) | Settings dialog (light) |
 | ![Settings dark](docs/images/settings-dark.png) | Dark theme |
 | ![Mobile](docs/images/mobile-drawer.png) | Mobile viewport with drawer |
-| ![Production login](docs/images/production-login.png) | Production `/login` with auth ON |
 
 ---
 
@@ -271,7 +270,9 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 
 | Commit | Message |
 | --- | --- |
-| `72cd8cf` | chore: redeploy — set `VITE_AUTH_ENABLED=true` in project env (auth ON in production) |
+| `d69f4f8` | fix(deps): clear all npm audit findings, including the auth criticals |
+| `1c24f65` | fix: audit pass — secure cloud bridge, data integrity, branding, green gates |
+| `72cd8cf` | chore: redeploy — set `VITE_AUTH_ENABLED=true` in project env (later reverted to `false`) |
 | `a4a3e63` | OpenCode v2 web UI replica: shell, home, session view, self-healing Ollama provider |
 | `4cb91d9` | fix(chat): show empty-state whenever the thread has no messages |
 | `54d481c` | startup.sh: cd into the project root before probing/starting |
@@ -290,5 +291,6 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 - **`DATABASE_URL`** is injected by the Vercel platform at build/runtime and is
   not visible through the public API — production DB persistence is assumed
   from the platform contract rather than directly observed.
-- Screenshots above were captured on the local dev build except
-  `production-login.png`, which is the deployed site.
+- Screenshots above were captured on the local dev build. The old
+  `docs/images/production-login.png` is historical (auth-ON build) and no longer
+  represents production.
