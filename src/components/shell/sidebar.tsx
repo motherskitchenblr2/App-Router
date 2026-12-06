@@ -175,7 +175,6 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const refresh = useChatStore((s) => s.refreshConversations);
   const newConversation = useChatStore((s) => s.newConversation);
   const newEphemeral = useChatStore((s) => s.newEphemeralConversation);
-  const settings = useChatStore((s) => s.settings);
   const openTab = useUiStore((s) => s.openTab);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
   const location = useLocation();

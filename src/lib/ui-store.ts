@@ -40,7 +40,7 @@ interface UiStore {
 
 applyTheme(initialTheme());
 
-export const useUiStore = create<UiStore>((set, get) => ({
+export const useUiStore = create<UiStore>((set) => ({
   theme: initialTheme(),
   setTheme: (t) => {
     applyTheme(t);
