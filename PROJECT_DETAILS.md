@@ -54,9 +54,9 @@ Every push to `master` auto-deploys (Vercel Git integration,
 
 | | |
 | --- | --- |
-| **Product** | GrokShell — free, uncapped AI chat on your own hardware |
+| **Product** | App Router — free, uncapped AI chat on your own hardware |
 | **Web UI** | Replica of OpenCode v2 (home/projects screen, session view, titlebar tabs, composer) |
-| **Page title** | `opencode` |
+| **Page title** | `App Router` |
 | **Stack** | React 19 · TanStack Start/Router/Query · Vite · Tailwind v4 · zustand · TypeScript |
 | **AI backend** | Ollama · OpenAI-compatible servers · in-browser WebGPU · xAI (paid, opt-in only) |
 | **Models installed** | `deepseek-r1:1.5b`, `qwen2.5-coder:1.5b` (local Ollama) |
@@ -109,13 +109,14 @@ Every push to `master` auto-deploys (Vercel Git integration,
 
 ### Accounts
 
-- **Sign-in** — Better Auth with **Continue with Google** and **Continue with
-  X** on `/login` ("Welcome to GrokShell").
-- **Token handling** — session cookies server-side, plus a preview bearer-token
-  bridge (sessionStorage) for the embedded preview's partitioned cookies.
-- **Production auth ON** — enforced by the Vercel project env var, overriding
-  the committed local default; an anonymous visitor is redirected to `/login`.
-- **Per-user conversations** — every query scoped to the verified user id.
+- **Sign-in is OFF on this build** (`VITE_AUTH_ENABLED=false` in Production and
+  Preview). Visitors land straight in the app; there is no login page, no
+  sign-in gate and no Google button.
+- **Shared prototype workspace** — every visitor resolves to one `dev-user` id,
+  so all conversations are shared. Do not paste personal or sensitive data.
+- **Auth code is still wired** — Better Auth, the broker OAuth providers and the
+  per-user query scoping remain in the tree, so flipping `VITE_AUTH_ENABLED=true`
+  (plus `DATABASE_URL`/`BETTER_AUTH_*`) restores real per-user sign-in.
 
 ### Device Adviser (`/device-adviser`)
 
@@ -274,7 +275,7 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 | `a4a3e63` | OpenCode v2 web UI replica: shell, home, session view, self-healing Ollama provider |
 | `4cb91d9` | fix(chat): show empty-state whenever the thread has no messages |
 | `54d481c` | startup.sh: cd into the project root before probing/starting |
-| `7cd9d2a` | GrokShell AI: Ollama-backed Grok-style chat UI + Device Adviser |
+| `7cd9d2a` | App Router: Ollama-backed Grok-style chat UI + Device Adviser |
 
 ---
 

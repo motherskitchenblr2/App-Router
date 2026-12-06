@@ -19,6 +19,33 @@ const databaseUrl =
 export const dbSource: DbSource = databaseUrl ? "neon" : "pglite";
 
 /**
+ * `pg` 8 aliases `sslmode=prefer|require|verify-ca` to `verify-full` (stricter
+ * than the name suggests) and logs a SECURITY WARNING on every connection.
+ * Make the effective mode explicit so production logs stay clean and the
+ * behaviour is the one actually in force.
+ */
+function normalizeSslMode(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const mode = parsed.searchParams.get("sslmode");
+    if (mode === "prefer" || mode === "require" || mode === "verify-ca") {
+      parsed.searchParams.set("sslmode", "verify-full");
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+/** Connection options shared by every `pg` consumer (app + Better Auth). */
+export function pgPoolConfig(): { connectionString: string } {
+  if (!databaseUrl) {
+    throw new Error("pgPoolConfig() requires DATABASE_URL");
+  }
+  return { connectionString: normalizeSslMode(databaseUrl) };
+}
+
+/**
  * Minimal shared SQL surface, satisfied by both Neon and PGLite. Both the
  * tagged-template and `.query()` forms resolve to an array of row objects:
  *
@@ -93,7 +120,7 @@ function createNeonSql(): Promise<Sql> {
     types.setTypeParser(OID_INT8, Number);
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = new Pool(pgPoolConfig());
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];

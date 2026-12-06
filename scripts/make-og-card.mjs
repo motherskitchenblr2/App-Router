@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Brand-asset pass (self-serve): renders the 1200x630 share card for GrokShell
+ * Brand-asset pass (self-serve): renders the 1200x630 share card for App Router
  * from hand-drawn SVG geometry + text, rasterizes with sharp, and writes
  * `public/og.jpg` + `src/lib/og/site.json`.
  *
@@ -75,7 +75,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   </g>
 
   <!-- wordmark -->
-  <text x="96" y="296" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="108" font-weight="700" letter-spacing="-2" fill="url(#fade)">GrokShell</text>
+  <text x="96" y="296" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="108" font-weight="700" letter-spacing="-2" fill="url(#fade)">App Router</text>
 
   <!-- tagline -->
   <text x="97" y="362" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="36" fill="${MUTED}">Free, uncapped AI — running on <tspan fill="${INK}">your device</tspan>.</text>
@@ -88,7 +88,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   </g>
 
   <!-- footer -->
-  <text x="96" y="572" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" fill="${MUTED}" fill-opacity="0.7">GrokShell — open-source friendly, yours to run.</text>
+  <text x="96" y="572" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" fill="${MUTED}" fill-opacity="0.7">App Router — open-source friendly, yours to run.</text>
 </svg>`;
 
 async function main() {
@@ -102,7 +102,7 @@ async function main() {
 
   writeFileSync(
     site,
-    JSON.stringify({ title: "GrokShell AI", card: "custom", color: "0B0B0F" }, null, 2) + "\n",
+    JSON.stringify({ card: "custom", color: "0B0B0F" }, null, 2) + "\n",
   );
 
   const md = readFileSync(join(root, "public", "og.jpg"));

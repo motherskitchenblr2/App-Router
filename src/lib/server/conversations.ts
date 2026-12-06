@@ -74,9 +74,22 @@ export const replaceMessages = createServerFn({ method: "POST" })
     const sql = await getSql();
     const conv = await sql`select id from conversations where id = ${data.conversationId} and user_id = ${context.userId}`;
     if (conv.length === 0) return;
-    await sql`delete from messages where conversation_id = ${data.conversationId} and user_id = ${context.userId}`;
-    for (const m of data.messages) {
-      await sql`insert into messages (id, conversation_id, user_id, role, content) values (${crypto.randomUUID()}, ${data.conversationId}, ${context.userId}, ${m.role}, ${m.content})`;
+    if (data.messages.length === 0) {
+      await sql`delete from messages where conversation_id = ${data.conversationId} and user_id = ${context.userId}`;
+    } else {
+      // One statement, so the delete and re-insert commit together on both pg
+      // and PGLite — a failure can never leave the conversation empty.
+      const params: unknown[] = [data.conversationId, context.userId];
+      const rows = data.messages.map((m) => {
+        params.push(crypto.randomUUID(), data.conversationId, context.userId, m.role, m.content);
+        const i = params.length - 4;
+        return `($${i}, $${i + 1}, $${i + 2}, $${i + 3}, $${i + 4})`;
+      });
+      await sql.query(
+        `with removed as (delete from messages where conversation_id = $1 and user_id = $2) ` +
+          `insert into messages (id, conversation_id, user_id, role, content) values ${rows.join(", ")}`,
+        params,
+      );
     }
     await sql`update conversations set updated_at = now(), title = case when title = 'New conversation' and ${data.messages.length} > 1 then left(${data.messages[1]?.content ?? ""}, 60) else title end where id = ${data.conversationId} and user_id = ${context.userId}`;
   });

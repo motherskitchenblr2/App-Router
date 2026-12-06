@@ -211,7 +211,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       {/* Header */}
       <div className="flex items-center gap-2 px-1.5">
         <BrandMark className="h-6 w-6 text-xs" />
-        <span className="flex-1 text-[13px] font-medium text-ink">opencode</span>
+        <span className="flex-1 text-[13px] font-medium text-ink">App Router</span>
         <span className="font-mono text-[10px] text-faint">v2</span>
       </div>
 
@@ -313,7 +313,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           Settings
         </button>
         <a
-          href="https://opencode.ai/docs"
+          href="https://github.com/motherskitchenblr2/App-Router#readme"
           target="_blank"
           rel="noreferrer"
           className="flex items-center gap-2 rounded-md px-2 py-1.5 text-xs text-muted transition-colors hover:bg-hover hover:text-ink"
