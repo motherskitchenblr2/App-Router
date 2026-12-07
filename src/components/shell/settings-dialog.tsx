@@ -261,8 +261,10 @@ export function SettingsDialog() {
           </div>
 
           <div className="border-t border-line px-4 py-3 text-[11px] text-faint">
-            Data stays on this device — sessions are stored locally, models run on your own
-            hardware.
+            Chat history is stored on the app server, not on this device. This
+            build runs a shared prototype workspace: every visitor sees the same
+            sessions, so don&apos;t paste personal or sensitive data. Local model
+            prompts go straight to your own Ollama server.
           </div>
         </Dialog.Content>
       </Dialog.Portal>

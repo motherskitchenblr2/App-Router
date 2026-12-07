@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { normalizeSslMode } from "./pg-ssl.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -58,8 +59,11 @@ test("non-.sql entries are dropped (readdir also yields the auth/ directory)", (
 
 test("the auth schema ships outside the globbed directory", () => {
   const migrationsDir = join(projectRoot(), "migrations");
-  assert.deepEqual(pendingMigrations(readdirSync(migrationsDir), []), []);
-  assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
+  // The app's own migrations (0002_conversations.sql) live here; only the
+  // opt-in auth schema must stay out of the globbed directory.
+  const pending = pendingMigrations(readdirSync(migrationsDir), []);
+  assert.ok(!pending.some((m) => m.name === AUTH_MIGRATION));
+  assert.ok(readdirSync(join(migrationsDir, "auth")).includes(AUTH_MIGRATION));
 });
 
 test("this workspace's auth schema copy is byte-identical to its source", () => {
@@ -87,4 +91,17 @@ test("the copy check reads both files and catches an edit", () => {
   writeFileSync(join(root, "migrations", AUTH_MIGRATION), "create table t (x int);\n");
   const drifted = authSchemaCopy(root);
   assert.notEqual(drifted.copy, drifted.source);
+});
+
+test("SSL modes pg aliases to verify-full are made explicit", () => {
+  const base = "postgresql://u:p@db.example.com/app";
+  assert.equal(normalizeSslMode(`${base}?sslmode=require`), `${base}?sslmode=verify-full`);
+  assert.equal(normalizeSslMode(`${base}?sslmode=prefer`), `${base}?sslmode=verify-full`);
+  assert.equal(normalizeSslMode(`${base}?sslmode=verify-ca`), `${base}?sslmode=verify-full`);
+  assert.equal(
+    normalizeSslMode(`${base}?sslmode=disable`),
+    `${base}?sslmode=disable`,
+    "an explicit weaker mode is the caller's choice",
+  );
+  assert.equal(normalizeSslMode(base), base);
 });

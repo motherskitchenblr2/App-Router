@@ -118,7 +118,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       }));
       await get().refreshConversations();
     } catch {
-      set({ streamError: "Could not fork session — please sign in." });
+      set({ streamError: "Could not fork session — the server rejected the request." });
     }
   },
 
@@ -143,7 +143,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
           conversations: [conv, ...s.conversations.filter((c) => c.id !== conv.id)],
         }));
       } catch {
-        set({ streamError: "Could not create conversation — please sign in." });
+        set({ streamError: "Could not create conversation — the server rejected the request." });
         return;
       }
     }
