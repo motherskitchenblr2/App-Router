@@ -1,4 +1,4 @@
--- GrokShell AI — app schema (per-user conversations, messages, settings).
+-- App Router — app schema (per-user conversations, messages, settings).
 --
 -- user_id columns are TEXT (not UUID): the PGLite preview dev user id is the
 -- string 'dev-user'; production uses Better Auth's text ids. Every server

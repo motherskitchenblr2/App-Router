@@ -27,24 +27,6 @@ async function inspect(viewport, name) {
   await page.waitForTimeout(800);
 
   const report = await page.evaluate(() => {
-    const cs = (el) => (el ? window.getComputedStyle(el) : null);
-    const pick = (sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      const s = cs(el);
-      return {
-        sel,
-        text: (el.textContent || "").trim().slice(0, 80),
-        color: s.color,
-        bg: s.backgroundColor,
-        font: s.fontFamily.split(",")[0].replace(/["']/g, ""),
-        size: s.fontSize,
-        weight: s.fontWeight,
-        height: Math.round(el.getBoundingClientRect().height),
-        visible: el.getBoundingClientRect().height > 0,
-      };
-    };
-
     // Contrast: text color vs nearest opaque background.
     const luminance = (rgb) => {
       const [r, g, b] = rgb.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);

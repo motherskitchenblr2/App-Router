@@ -1,4 +1,5 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
+import { normalizeSslMode } from "../../scripts/pg-ssl.mjs";
 
 /** Which database backend is active. */
 export type DbSource = "neon" | "pglite";
@@ -17,6 +18,15 @@ const databaseUrl =
  * included. Swap in Neon later by just setting `DATABASE_URL`; no code changes.
  */
 export const dbSource: DbSource = databaseUrl ? "neon" : "pglite";
+
+/**
+ * Connection options shared by every `pg` consumer (app + Better Auth). The
+ * shared SSL normalizer (`scripts/pg-ssl.mjs`) keeps build and runtime logs free
+ * of `pg`'s verify-full alias warning.
+ */
+export function pgPoolConfig(url: string): { connectionString: string } {
+  return { connectionString: normalizeSslMode(url) };
+}
 
 /**
  * Minimal shared SQL surface, satisfied by both Neon and PGLite. Both the
@@ -93,7 +103,7 @@ function createNeonSql(): Promise<Sql> {
     types.setTypeParser(OID_INT8, Number);
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = new Pool(pgPoolConfig(databaseUrl as string));
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
