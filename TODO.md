@@ -124,7 +124,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 5 | Export a conversation to Markdown or JSON | Export round-trips back through import without data loss | P0 | S |
 | [ ] | 6 | Import conversation JSON | Invalid files show a clear error; valid files preview before import and dedupe | P1 | S |
 | [ ] | 7 | Read-only share links (signed token + expiry) | Tampered or expired tokens return 403; the link never writes to the workspace | P1 | M |
-| [ ] | 8 | Retention policy + one-click “clear prototype workspace” | Confirm dialog required; only workspace data is deleted; the reset is audited | P0 | S |
+| [x] | 8 | Retention policy + one-click “clear prototype workspace” | Confirm dialog required; only workspace data is deleted; the reset is audited | P0 | S |
 | [ ] | 9 | Per-workspace quota meter (messages, storage) | Usage is visible and writes are blocked at the cap with a human explanation | P1 | M |
 | [ ] | 10 | Audit log for destructive actions (delete/fork/clear) | Each entry records action, actor (`shared` while auth is off), and timestamp | P2 | M |
 
@@ -145,7 +145,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 21 | Opt-in web search via self-hosted SearXNG | Off by default; enabling it returns cited results and can be disabled instantly | P2 | M |
 | [ ] | 22 | Sandboxed code execution (Pyodide/WASM) with consent | Runs in an isolated worker, asks first, and enforces a timeout | P2 | L |
 | [ ] | 23 | Agent run timeline / step viewer | Every step, tool, and duration is inspectable after the run | P2 | M |
-| [ ] | 24 | Command palette (`Ctrl/⌘+K`) | Opens from anywhere and runs navigation and actions from the keyboard | P0 | S |
+| [x] | 24 | Command palette (`Ctrl/⌘+K`) | Opens from anywhere and runs navigation and actions from the keyboard | P0 | S |
 | [ ] | 25 | Keyboard shortcut sheet + remappable bindings | A discoverable sheet lists shortcuts; overrides persist locally | P1 | S |
 | [ ] | 26 | Response rating + local eval log | Ratings store locally and export as JSON/CSV | P2 | S |
 | [ ] | 27 | Mermaid + LaTeX rendering | Diagrams and math render safely, with a code fallback on parse failure | P1 | S |
@@ -198,7 +198,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | 57 | `/api/health` with DB + provider checks | Returns 200/503 with per-component detail for uptime monitors | P0 | S |
+| [x] | 57 | `/api/health` with DB + provider checks | Returns 200/503 with per-component detail for uptime monitors | P0 | S |
 | [ ] | 58 | Structured logs with request IDs | One request ID traces a report across every log line | P0 | S |
 | [ ] | 59 | Error boundaries + user-facing error IDs | The user sees an ID that maps to a log entry; no blank screens | P0 | S |
 | [ ] | 60 | Reject malformed server-fn payloads with 400 | Bad input returns 400 instead of a `SerovalDeserializationError` | P0 | S |
@@ -333,7 +333,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | 132 | Typed env schema validated at boot | A missing/invalid var fails fast with a readable message | P0 | S |
+| [x] | 132 | Typed env schema validated at boot | A missing/invalid var fails fast with a readable message | P0 | S |
 | [ ] | 133 | Demo seed script | One command seeds deterministic demo data | P1 | S |
 | [ ] | 134 | Migration generator + drift check | Schema drift fails CI before deployment | P1 | S |
 | [ ] | 135 | API contract tests for server fns | Every server fn has valid and invalid input tests | P1 | M |
