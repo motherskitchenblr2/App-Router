@@ -1,7 +1,7 @@
 # App Router — Free, uncapped AI chat
 
 **Live app:** https://app-router-ui.vercel.app/ ·
-**Sign-in:** https://app-router-ui.vercel.app/login ·
+**Prototype workspace:** no sign-in — every visitor shares one demo workspace ·
 **Repo:** https://github.com/motherskitchenblr2/App-Router ·
 **[Complete project details](PROJECT_DETAILS.md)** (all URLs, features,
 architecture, QA evidence, deployments, screenshots)
@@ -16,8 +16,11 @@ AI-cloud accounts.
 - **Device Adviser** scans the visitor's device (memory, CPU threads, GPU via
   WebGPU/WebGL, storage, network, battery) and recommends GGUF quantizations
   that will actually run smoothly — plus RAG-ready embedding models.
-- **Accounts** (Better Auth, Google / X / email+password) with per-user
-  conversations saved to Postgres (Neon) — or local PGLite in preview.
+- **Shared prototype workspace** — sign-in is off in this deployment, so all
+  visitors share one workspace (do not enter personal data). Better Auth,
+  Google / X sign-in and per-user conversations stay wired for when
+  `VITE_AUTH_ENABLED=true` is turned back on. Conversations persist to
+  Postgres when `DATABASE_URL` is set, otherwise to PGLite.
 - **Privacy**: hardware scan and model weights never leave the device; local
   inference is genuinely rate-cap–free.
 - The cloud xAI model exists only as an **opt-in, capped** fallback labelled as

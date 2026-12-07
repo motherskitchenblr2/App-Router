@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Home, Plus, X, Settings, Sun, Moon, PanelLeft, Zap } from "lucide-react";
+import { Home, Plus, X, Settings, Sun, Moon, PanelLeft, Zap, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "@/lib/chat-store";
 import { NEW_TAB, useUiStore } from "@/lib/ui-store";
@@ -11,7 +11,13 @@ function tabTitle(id: string): string {
   return conv?.title || "Session";
 }
 
-export function Titlebar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
+export function Titlebar({
+  onOpenMobileNav,
+  onOpenCommandPalette,
+}: {
+  onOpenMobileNav?: () => void;
+  onOpenCommandPalette?: () => void;
+}) {
   const openTabs = useUiStore((s) => s.openTabs);
   const activeTab = useUiStore((s) => s.activeTab);
   const openTab = useUiStore((s) => s.openTab);
@@ -22,7 +28,6 @@ export function Titlebar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) 
   const theme = useUiStore((s) => s.theme);
   const setTheme = useUiStore((s) => s.setTheme);
 
-  const conversations = useChatStore((s) => s.conversations);
   const activeId = useChatStore((s) => s.activeId);
   const ephemeral = useChatStore((s) => s.ephemeral);
   const openConversation = useChatStore((s) => s.openConversation);
@@ -162,6 +167,17 @@ export function Titlebar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) 
       </button>
 
       <div className="flex shrink-0 items-center gap-0.5">
+        <button
+          type="button"
+          aria-label="Open command palette"
+          aria-keyshortcuts="Control+K Meta+K"
+          title="Command palette (Ctrl/⌘+K)"
+          onClick={onOpenCommandPalette}
+          className="hidden h-7 items-center gap-1.5 rounded-md px-1.5 text-muted transition-colors hover:bg-hover hover:text-ink sm:flex"
+        >
+          <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          <kbd className="rounded bg-elevated px-1 font-mono text-[10px] text-faint">⌘K</kbd>
+        </button>
         <Link
           to="/device-adviser"
           aria-label="Device Adviser"

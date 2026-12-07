@@ -24,6 +24,8 @@ export function Composer() {
   const streamError = useChatStore((s) => s.streamError);
   const settings = useChatStore((s) => s.settings);
   const updateSettings = useChatStore((s) => s.updateSettings);
+  // Cloud is opt-in: only this provider sends prompts off the device.
+  const isCloud = settings.providerId === "xai";
   const conversations = useChatStore((s) => s.conversations);
   const newConversation = useChatStore((s) => s.newConversation);
   const newEphemeral = useChatStore((s) => s.newEphemeralConversation);
@@ -354,7 +356,11 @@ export function Composer() {
 
       <div className="mt-1.5 flex items-center justify-center gap-1 text-[10px] text-faint">
         <AtSign className="h-2.5 w-2.5" />
-        <span>Local models run on your own machine — responses stay on-device.</span>
+        <span>
+          {isCloud
+            ? "Cloud model — prompts are sent to xAI. Local models keep responses on-device."
+            : "Local models run on your own machine — responses stay on-device."}
+        </span>
       </div>
     </div>
   );

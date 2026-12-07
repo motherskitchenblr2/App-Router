@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, Check } from "lucide-react";
+import { X, Check, AlertTriangle } from "lucide-react";
+import * as AlertDialog from "@radix-ui/react-alert-dialog";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "@/lib/chat-store";
 import { useUiStore, type Theme } from "@/lib/ui-store";
@@ -63,10 +64,15 @@ export function SettingsDialog() {
   const setTheme = useUiStore((s) => s.setTheme);
   const settings = useChatStore((s) => s.settings);
   const update = useChatStore((s) => s.updateSettings);
+  const clearWorkspace = useChatStore((s) => s.clearWorkspace);
 
   const [models, setModels] = useState<ModelEntry[]>([]);
   const [ollamaUrl, setOllamaUrl] = useState(getOllamaBase());
   const [saved, setSaved] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [clearError, setClearError] = useState<string | null>(null);
+  const [cleared, setCleared] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -86,6 +92,23 @@ export function SettingsDialog() {
     setOllamaBase(ollamaUrl.trim() || "http://localhost:11434");
     setSaved(true);
     setTimeout(() => setSaved(false), 1200);
+  };
+
+  const onClearWorkspace = async () => {
+    setClearing(true);
+    setClearError(null);
+    try {
+      const result = await clearWorkspace();
+      setConfirmClear(false);
+      setCleared(
+        `Cleared ${result.conversationsDeleted} conversation(s) and ${result.messagesDeleted} message(s).`,
+      );
+      setTimeout(() => setCleared(null), 3000);
+    } catch (err) {
+      setClearError(err instanceof Error ? err.message : "Could not clear the workspace.");
+    } finally {
+      setClearing(false);
+    }
   };
 
   return (
@@ -258,11 +281,75 @@ export function SettingsDialog() {
                 </button>
               </div>
             </Section>
+
+            <Section
+              title="Danger zone"
+              hint="This is a shared prototype workspace. Clearing removes every conversation and message for this workspace, for everyone."
+            >
+              <div className="flex items-center gap-2">
+                <AlertDialog.Root
+                  open={confirmClear}
+                  onOpenChange={(next) => {
+                    setConfirmClear(next);
+                    if (!next) setClearError(null);
+                  }}
+                >
+                  <AlertDialog.Trigger asChild>
+                    <button
+                      type="button"
+                      className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors hairline border-danger/30 text-danger hover:bg-danger/10"
+                    >
+                      <AlertTriangle className="h-3.5 w-3.5" />
+                      Clear prototype workspace
+                    </button>
+                  </AlertDialog.Trigger>
+                  <AlertDialog.Portal>
+                    <AlertDialog.Overlay className="fixed inset-0 z-[60] bg-ink/25 backdrop-blur-[1px]" />
+                    <AlertDialog.Content className="fixed top-1/2 left-1/2 z-[60] w-[min(440px,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-surface p-4 hairline shadow-2xl focus:outline-none">
+                      <AlertDialog.Title className="text-[13px] font-medium text-ink">
+                        Clear the shared prototype workspace?
+                      </AlertDialog.Title>
+                      <AlertDialog.Description className="mt-2 text-[12px] leading-5 text-muted">
+                        This permanently deletes all conversations and messages in this shared workspace.
+                        It does not affect other workspaces or users. This cannot be undone.
+                      </AlertDialog.Description>
+                      {clearError && (
+                        <p className="mt-3 rounded-md bg-danger/10 px-2.5 py-2 text-[11px] text-danger" role="alert">
+                          {clearError}
+                        </p>
+                      )}
+                      <div className="mt-4 flex justify-end gap-2">
+                        <AlertDialog.Cancel asChild>
+                          <button
+                            type="button"
+                            disabled={clearing}
+                            className="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors bg-surface text-ink hairline hover:bg-hover"
+                          >
+                            Cancel
+                          </button>
+                        </AlertDialog.Cancel>
+                        <button
+                          type="button"
+                          onClick={onClearWorkspace}
+                          disabled={clearing}
+                          className="rounded-md px-2.5 py-1.5 text-xs font-medium text-white bg-danger transition-opacity hover:bg-danger/90 disabled:opacity-50"
+                        >
+                          {clearing ? "Clearing…" : "Yes, clear workspace"}
+                        </button>
+                      </div>
+                    </AlertDialog.Content>
+                  </AlertDialog.Portal>
+                </AlertDialog.Root>
+                {cleared && <span className="text-[11px] text-muted">{cleared}</span>}
+              </div>
+            </Section>
           </div>
 
           <div className="border-t border-line px-4 py-3 text-[11px] text-faint">
-            Data stays on this device — sessions are stored locally, models run on your own
-            hardware.
+            Chat history is stored on the app server, not on this device. This
+            build runs a shared prototype workspace: every visitor sees the same
+            sessions, so don&apos;t paste personal or sensitive data. Local model
+            prompts go straight to your own Ollama server.
           </div>
         </Dialog.Content>
       </Dialog.Portal>

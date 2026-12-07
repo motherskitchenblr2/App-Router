@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import type { ChatMessage } from "@/lib/ai/types";
+import { replaceMessagesQuery } from "../../../scripts/replace-messages-sql.mjs";
+import { clearWorkspaceQuery } from "../../../scripts/clear-workspace-sql.mjs";
 
 interface ConversationRow {
   id: string;
@@ -74,10 +76,12 @@ export const replaceMessages = createServerFn({ method: "POST" })
     const sql = await getSql();
     const conv = await sql`select id from conversations where id = ${data.conversationId} and user_id = ${context.userId}`;
     if (conv.length === 0) return;
-    await sql`delete from messages where conversation_id = ${data.conversationId} and user_id = ${context.userId}`;
-    for (const m of data.messages) {
-      await sql`insert into messages (id, conversation_id, user_id, role, content) values (${crypto.randomUUID()}, ${data.conversationId}, ${context.userId}, ${m.role}, ${m.content})`;
-    }
+    const { text, params } = replaceMessagesQuery(
+      data.conversationId,
+      context.userId,
+      data.messages,
+    );
+    await sql.query(text, params);
     await sql`update conversations set updated_at = now(), title = case when title = 'New conversation' and ${data.messages.length} > 1 then left(${data.messages[1]?.content ?? ""}, 60) else title end where id = ${data.conversationId} and user_id = ${context.userId}`;
   });
 
@@ -95,4 +99,24 @@ export const deleteConversation = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const sql = await getSql();
     await sql`delete from conversations where id = ${data} and user_id = ${context.userId}`;
+  });
+
+export const clearWorkspace = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const sql = await getSql();
+    const { text, params } = clearWorkspaceQuery(context.userId);
+    const rows = await sql.query<{ messagesDeleted: number; conversationsDeleted: number }>(text, params);
+    const result = rows[0];
+    console.log(
+      "[audit] clearWorkspace",
+      JSON.stringify({
+        action: "clearWorkspace",
+        actor: "shared",
+        userId: context.userId,
+        ...result,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return result;
   });
