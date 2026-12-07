@@ -22,7 +22,6 @@ export function Titlebar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) 
   const theme = useUiStore((s) => s.theme);
   const setTheme = useUiStore((s) => s.setTheme);
 
-  const conversations = useChatStore((s) => s.conversations);
   const activeId = useChatStore((s) => s.activeId);
   const ephemeral = useChatStore((s) => s.ephemeral);
   const openConversation = useChatStore((s) => s.openConversation);

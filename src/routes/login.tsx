@@ -16,7 +16,7 @@ function Login() {
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center">
           <BrandMark className="h-12 w-12 text-xl" />
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight">Welcome to GrokShell</h1>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">App Router</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Free, open-source AI that runs on <span className="text-ink">your</span> device.
             Sign in to sync conversations across machines.

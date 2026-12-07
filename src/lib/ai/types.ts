@@ -1,5 +1,5 @@
 /**
- * Core AI abstractions for GrokShell.
+ * Core AI abstractions for App Router.
  *
  * Two worlds, one interface:
  *  - LOCAL providers (Ollama daemon, OpenAI-compatible local servers, in-browser
