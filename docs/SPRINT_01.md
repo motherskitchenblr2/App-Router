@@ -7,14 +7,14 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
 - Goal: ship four independent P0s with zero file overlap, then open Wave 2.
 - Rule: a task is DONE only after merge + Vercel `READY` + smoke + logs.
 
-## Wave 1 — in flight
+## Wave 1 — **COMPLETE** (deploy `dpl_9xNfiUCEhrmJRmJHHvRmu8g3Fu2h`)
 
 | # | Task | Squad | Agent | Worktree | Owned files | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 57 | `/api/health` with DB check | Foundation | atlas | `/tmp/opencode/w1-health` | `src/routes/api/health.ts`, `src/lib/server/health.ts`, `scripts/health.test.mjs` | assigned |
-| 132 | Typed env schema at boot | Foundation | beacon | `/tmp/opencode/w1-env` | `src/lib/env.server.ts`, `src/lib/env.server.test.ts`, `package.json` (test script only) | assigned |
-| 8 | Clear prototype workspace + audit line | Data | keeper | `/tmp/opencode/w1-reset` | `src/lib/server/conversations.ts`, `src/components/shell/settings-dialog.tsx`, `src/lib/chat-store.ts`, `scripts/clear-workspace-sql.mjs` (new), `scripts/clear-workspace.test.mjs` (new) | assigned |
-| 24 | Command palette (`Ctrl/⌘+K`) | Chat UX | switchboard | `/tmp/opencode/w1-palette` | `src/components/shell/command-palette.tsx` (new), `src/routes/_app.tsx`, `src/components/shell/titlebar.tsx` | assigned |
+| 57 | `/api/health` with DB check | Foundation | atlas | `/tmp/opencode/w1-health` | `src/routes/api/health.ts`, `src/lib/server/health.ts`, `scripts/health.test.mjs` | **done** (deploy `dpl_9xNfiUCEhrmJRmJHHvRmu8g3Fu2h`) |
+| 132 | Typed env schema at boot | Foundation | beacon | `/tmp/opencode/w1-env` | `src/lib/env.server.ts`, `src/lib/env.server.test.ts`, `package.json` (test script only) | **done** (deploy `dpl_9xNfiUCEhrmJRmJHHvRmu8g3Fu2h`) |
+| 8 | Clear prototype workspace + audit line | Data | keeper | `/tmp/opencode/w1-reset` | `src/lib/server/conversations.ts`, `src/components/shell/settings-dialog.tsx`, `src/lib/chat-store.ts`, `scripts/clear-workspace-sql.mjs` (new), `scripts/clear-workspace.test.mjs` (new) | **done** (deploy `dpl_9xNfiUCEhrmJRmJHHvRmu8g3Fu2h`) |
+| 24 | Command palette (`Ctrl/⌘+K`) | Chat UX | switchboard | `/tmp/opencode/w1-palette` | `src/components/shell/command-palette.tsx` (new), `src/routes/_app.tsx`, `src/components/shell/titlebar.tsx` | **done** (deploy `dpl_9xNfiUCEhrmJRmJHHvRmu8g3Fu2h`) |
 
 ### Why these four
 
@@ -50,12 +50,12 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
 
 ## Merge order
 
-1. #132 (env) — foundational, no UI
-2. #57 (health) — new route, validates env in use
-3. #24 (palette) — shell
-4. #8 (reset) — data + settings
+1. #132 (env) — foundational, no UI ✅
+2. #57 (health) — new route, validates env in use ✅
+3. #24 (palette) — shell ✅
+4. #8 (reset) — data + settings ✅
 
-Then one push, one deploy, smoke, logs, TODO checkboxes.
+All merged, deployed, smoke-tested, logs clean. TODO checkboxes flipped.
 
 ## Gate checklist per merge
 
