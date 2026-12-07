@@ -7,6 +7,12 @@
 
 ---
 
+**Master TODO:** [TODO.md](TODO.md) — 136 planned features (33 P0 / 66 P1 /
+37 P2) with acceptance checks, priorities, and phases.
+
+**Audit record:** [UPGRADE_PLAN.md](UPGRADE_PLAN.md) — what the security and
+reliability audit already shipped.
+
 ## 1. All URLs
 
 ### Public
@@ -54,13 +60,13 @@ Every push to `master` auto-deploys (Vercel Git integration,
 
 | | |
 | --- | --- |
-| **Product** | GrokShell — free, uncapped AI chat on your own hardware |
+| **Product** | App Router — free, uncapped AI chat on your own hardware |
 | **Web UI** | Replica of OpenCode v2 (home/projects screen, session view, titlebar tabs, composer) |
-| **Page title** | `opencode` |
+| **Page title** | `App Router` |
 | **Stack** | React 19 · TanStack Start/Router/Query · Vite · Tailwind v4 · zustand · TypeScript |
 | **AI backend** | Ollama · OpenAI-compatible servers · in-browser WebGPU · xAI (paid, opt-in only) |
 | **Models installed** | `deepseek-r1:1.5b`, `qwen2.5-coder:1.5b` (local Ollama) |
-| **Auth** | Better Auth — **ON in production** (`VITE_AUTH_ENABLED=true` project env), **OFF locally** (`.grok/app-env.json`) |
+| **Auth** | **OFF everywhere** (`VITE_AUTH_ENABLED=false` in Production and Preview). Better Auth code stays wired but unused; all visitors share one prototype workspace. |
 | **Database** | Postgres (Neon) in production · in-memory PGLite locally |
 | **License** | None declared |
 
@@ -109,13 +115,14 @@ Every push to `master` auto-deploys (Vercel Git integration,
 
 ### Accounts
 
-- **Sign-in** — Better Auth with **Continue with Google** and **Continue with
-  X** on `/login` ("Welcome to GrokShell").
-- **Token handling** — session cookies server-side, plus a preview bearer-token
-  bridge (sessionStorage) for the embedded preview's partitioned cookies.
-- **Production auth ON** — enforced by the Vercel project env var, overriding
-  the committed local default; an anonymous visitor is redirected to `/login`.
-- **Per-user conversations** — every query scoped to the verified user id.
+- **Sign-in is OFF on this build** (`VITE_AUTH_ENABLED=false` in Production and
+  Preview). Visitors land straight in the app; there is no login page, no
+  sign-in gate and no Google button.
+- **Shared prototype workspace** — every visitor resolves to one `dev-user` id,
+  so all conversations are shared. Do not paste personal or sensitive data.
+- **Auth code is still wired** — Better Auth, the broker OAuth providers and the
+  per-user query scoping remain in the tree, so flipping `VITE_AUTH_ENABLED=true`
+  (plus `DATABASE_URL`/`BETTER_AUTH_*`) restores real per-user sign-in.
 
 ### Device Adviser (`/device-adviser`)
 
@@ -230,8 +237,8 @@ QA entry points: `node scripts/qa-e2e.mjs` (29 interactive checks),
 
 | Setting | Local dev | Production (Vercel) |
 | --- | --- | --- |
-| `VITE_AUTH_ENABLED` | `false` (`.grok/app-env.json`, local only) | `true` (project env, plain, targets production+preview) |
-| Database | In-memory PGLite (resets when the dev server restarts) | Postgres, `DATABASE_URL` injected by the platform |
+| `VITE_AUTH_ENABLED` | `false` (`.grok/app-env.json`, local only) | `false` (project env, targets production+preview) — no sign-in gate |
+| Database | PGLite WASM fallback (resets when the dev server restarts) | Postgres when `DATABASE_URL` is injected; PGLite fallback otherwise |
 | `.env` file | Never created — the platform injects secrets | Same |
 
 Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
@@ -249,7 +256,7 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 | `qa-interactive.mjs` | ✅ 0 contrast failures, desktop + mobile viewports |
 | `browser-smoke.mjs` (dev) | ✅ clean console, visible content both viewports |
 | `browser-smoke.mjs` (built preview) | ✅ `divergesFromBaseline: false`, 0 errors |
-| Production deploy check | ✅ anonymous visitor → `/login` renders sign-in with 2 provider buttons, auth-off markers gone, title `opencode`, 0 console errors |
+| Production deploy check | ✅ anonymous visitor lands straight in the app (no sign-in gate), `/login` auto-redirects, title `App Router`, 0 console errors |
 
 ### Screenshots (`docs/images/`)
 
@@ -262,7 +269,6 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 | ![Settings light](docs/images/settings-light.png) | Settings dialog (light) |
 | ![Settings dark](docs/images/settings-dark.png) | Dark theme |
 | ![Mobile](docs/images/mobile-drawer.png) | Mobile viewport with drawer |
-| ![Production login](docs/images/production-login.png) | Production `/login` with auth ON |
 
 ---
 
@@ -270,11 +276,13 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 
 | Commit | Message |
 | --- | --- |
-| `72cd8cf` | chore: redeploy — set `VITE_AUTH_ENABLED=true` in project env (auth ON in production) |
+| `d69f4f8` | fix(deps): clear all npm audit findings, including the auth criticals |
+| `1c24f65` | fix: audit pass — secure cloud bridge, data integrity, branding, green gates |
+| `72cd8cf` | chore: redeploy — set `VITE_AUTH_ENABLED=true` in project env (later reverted to `false`) |
 | `a4a3e63` | OpenCode v2 web UI replica: shell, home, session view, self-healing Ollama provider |
 | `4cb91d9` | fix(chat): show empty-state whenever the thread has no messages |
 | `54d481c` | startup.sh: cd into the project root before probing/starting |
-| `7cd9d2a` | GrokShell AI: Ollama-backed Grok-style chat UI + Device Adviser |
+| `7cd9d2a` | App Router: Ollama-backed Grok-style chat UI + Device Adviser |
 
 ---
 
@@ -289,5 +297,6 @@ Project IDs: `prj_hAUB2t7Qh5sn7zVylQVgdH7042AB` (project),
 - **`DATABASE_URL`** is injected by the Vercel platform at build/runtime and is
   not visible through the public API — production DB persistence is assumed
   from the platform contract rather than directly observed.
-- Screenshots above were captured on the local dev build except
-  `production-login.png`, which is the deployed site.
+- Screenshots above were captured on the local dev build. The old
+  `docs/images/production-login.png` is historical (auth-ON build) and no longer
+  represents production.

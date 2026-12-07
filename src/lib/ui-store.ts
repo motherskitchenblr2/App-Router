@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 export type Theme = "light" | "dark";
 
-const THEME_KEY = "grokshell:theme";
+const THEME_KEY = "app-router:theme";
 
 function initialTheme(): Theme {
   if (typeof window === "undefined") return "light";
@@ -40,7 +40,7 @@ interface UiStore {
 
 applyTheme(initialTheme());
 
-export const useUiStore = create<UiStore>((set, get) => ({
+export const useUiStore = create<UiStore>((set) => ({
   theme: initialTheme(),
   setTheme: (t) => {
     applyTheme(t);

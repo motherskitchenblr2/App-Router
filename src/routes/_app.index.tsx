@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Plus, MessageSquare, Cpu, Settings, HelpCircle, ArrowRight, EyeOff } from "lucide-react";
+import { MessageSquare, Cpu, Settings, HelpCircle, ArrowRight, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "@/lib/chat-store";
 import { useUiStore } from "@/lib/ui-store";

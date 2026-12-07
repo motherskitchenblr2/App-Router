@@ -377,11 +377,14 @@ test("browser-smoke wires the guard and verdict helpers", () => {
   assert.match(src, /from "\.\/browser-smoke-verdict\.mjs"/);
   assert.match(src, /const args = parseSmokeArgs\(process\.argv\.slice\(2\), process\.env\)/);
   assert.match(src, /const url = checkedUrl\(args\.url\)/);
-  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, \["\/workspace"\]\)/);
-  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, \["\/workspace"\]\)/);
-  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, \["\/workspace"\]/);
-  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), \["\/workspace"\]/);
-  assert.match(src, /baselinePath === outJson/);
+  // `/workspace` may be a symlink, so guarded paths accept both spellings.
+  assert.match(src, /const workspaceRoots = /);
+  assert.match(src, /realpathSync\("\/workspace"\)/);
+  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, workspaceRoots\)/);
+  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, workspaceRoots\)/);
+  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, workspaceRoots, "verdict JSON"\)/);
+  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), workspaceRoots, "baseline"\)/);
+  assert.match(src, /baselinePath === outJsonReal/);
   assert.match(src, /normalizedBodyTextHash\(/);
   assert.match(src, /bodyTextPrefix\(/);
   assert.match(src, /baselineComparison\(/);
@@ -402,15 +405,18 @@ test("browser-smoke wires the guard and verdict helpers", () => {
 
 test("browser-smoke file I/O only touches guarded paths", () => {
   const src = readFileSync(join(TEMPLATE_ROOT, "scripts/browser-smoke.mjs"), "utf8");
-  assert.doesNotMatch(src, /(?:writeFileSync|readFileSync|statSync|realpathSync)\(\s*["'`]/);
   const writes = [...src.matchAll(/writeFileSync\(\s*([A-Za-z_$][\w$.]*)/g)].map((m) => m[1]);
   assert.equal(writes.length, 2);
   assert.ok(
     writes.every((v) => v === "outJson"),
     `unexpected writeFileSync target: ${writes}`,
   );
-  const reads = [...src.matchAll(/readFileSync\(\s*([A-Za-z_$][\w$.]*)/g)].map((m) => m[1]);
+  const reads = [...src.matchAll(/readFileSync\(\s*([^\s,)]+)/g)].map((m) => m[1]);
   assert.deepEqual(reads, ["baselinePath"]);
-  const stats = [...src.matchAll(/statSync\(\s*([A-Za-z_$][\w$.]*)/g)].map((m) => m[1]);
+  const stats = [...src.matchAll(/statSync\(\s*([^\s,)]+)/g)].map((m) => m[1]);
   assert.deepEqual(stats, ["baselinePath"]);
+  // The only literal path is the declared workspace root used to resolve the
+  // symlink; every other realpath target must come from an argument.
+  const realpaths = [...src.matchAll(/realpathSync\(\s*([^\s,)]+)/g)].map((m) => m[1]);
+  assert.deepEqual(realpaths, ['"/workspace"', "args.baseline", "outJson"]);
 });
