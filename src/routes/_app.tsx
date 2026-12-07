@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { BrandMark, SidebarContent } from "@/components/shell/sidebar";
 import { Titlebar } from "@/components/shell/titlebar";
 import { SettingsDialog } from "@/components/shell/settings-dialog";
+import { CommandPalette } from "@/components/shell/command-palette";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useUiStore } from "@/lib/ui-store";
@@ -23,6 +24,7 @@ function Splash() {
 
 function AppLayout() {
   const [mobileNav, setMobileNav] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const { user, isPending } = useCurrentUserState();
   const sidebarOpen = useUiStore((s) => s.sidebarOpen);
 
@@ -32,7 +34,10 @@ function AppLayout() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-canvas text-ink">
-      <Titlebar onOpenMobileNav={() => setMobileNav(true)} />
+      <Titlebar
+        onOpenMobileNav={() => setMobileNav(true)}
+        onOpenCommandPalette={() => setPaletteOpen(true)}
+      />
 
       <div className="flex min-h-0 flex-1">
         {/* Desktop sidebar */}
@@ -73,6 +78,7 @@ function AppLayout() {
       </div>
 
       <SettingsDialog />
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <Toaster position="top-center" />
     </div>
   );

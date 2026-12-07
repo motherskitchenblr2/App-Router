@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { ChatMessage, ProviderId } from "@/lib/ai/types";
 import { getProvider, loadSettings, saveSettings, type AiSettings } from "@/lib/ai";
 import {
+  clearWorkspace as clearWorkspaceFn,
   createConversation,
   deleteConversation,
   getMessages,
@@ -40,6 +41,7 @@ interface ChatStore {
   regenerate: () => Promise<void>;
   stop: () => void;
   removeConversation: (id: string) => Promise<void>;
+  clearWorkspace: () => Promise<{ messagesDeleted: number; conversationsDeleted: number }>;
   renameConversation: (id: string, title: string) => Promise<void>;
   updateSettings: (partial: Partial<AiSettings>) => void;
 }
@@ -267,6 +269,13 @@ export const useChatStore = create<ChatStore>((set, get) => ({
       activeId: s.activeId === id ? null : s.activeId,
       messages: s.activeId === id ? [] : s.messages,
     }));
+  },
+
+  clearWorkspace: async () => {
+    const result = await clearWorkspaceFn();
+    set({ conversations: [], activeId: null, messages: [], streamError: null, ephemeral: false });
+    await get().refreshConversations();
+    return result;
   },
 
   renameConversation: async (id, title) => {

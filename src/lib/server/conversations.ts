@@ -3,6 +3,7 @@ import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import type { ChatMessage } from "@/lib/ai/types";
 import { replaceMessagesQuery } from "../../../scripts/replace-messages-sql.mjs";
+import { clearWorkspaceQuery } from "../../../scripts/clear-workspace-sql.mjs";
 
 interface ConversationRow {
   id: string;
@@ -98,4 +99,24 @@ export const deleteConversation = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const sql = await getSql();
     await sql`delete from conversations where id = ${data} and user_id = ${context.userId}`;
+  });
+
+export const clearWorkspace = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const sql = await getSql();
+    const { text, params } = clearWorkspaceQuery(context.userId);
+    const rows = await sql.query<{ messagesDeleted: number; conversationsDeleted: number }>(text, params);
+    const result = rows[0];
+    console.log(
+      "[audit] clearWorkspace",
+      JSON.stringify({
+        action: "clearWorkspace",
+        actor: "shared",
+        userId: context.userId,
+        ...result,
+        timestamp: new Date().toISOString(),
+      }),
+    );
+    return result;
   });
