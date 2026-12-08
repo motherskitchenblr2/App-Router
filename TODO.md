@@ -137,7 +137,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 13 | Reusable personas / system prompts | A persona is selectable per thread and applied to every turn | P1 | S |
 | [ ] | 14 | Branching tree: edit any message and keep both paths | Editing creates a visible sibling branch; both paths remain reachable | P1 | L |
 | [ ] | 15 | Regenerate with a different model in place | The model swaps for the retry and the previous answer stays in history | P0 | S |
-| [ ] | 16 | Per-turn token + speed meter (TTFT, tok/s) | TTFT, tok/s, and token count render on each assistant turn | P0 | S |
+| [x] | 16 | Per-turn token + speed meter (TTFT, tok/s) | TTFT, tok/s, and token count render on each assistant turn | P0 | S |
 | [ ] | 17 | Context-window usage bar + auto-summarize | The bar reflects the real budget; a summary runs before overflow truncates | P1 | M |
 | [ ] | 18 | Image/file attachments for vision models | Images and PDFs validate by type/size and reach the vision provider | P1 | L |
 | [ ] | 19 | Local document RAG (Transformers.js embeddings + IndexedDB) | Indexing, retrieval, and cited answers work offline | P1 | L |
@@ -201,7 +201,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [x] | 57 | `/api/health` with DB + provider checks | Returns 200/503 with per-component detail for uptime monitors | P0 | S |
 | [ ] | 58 | Structured logs with request IDs | One request ID traces a report across every log line | P0 | S |
 | [ ] | 59 | Error boundaries + user-facing error IDs | The user sees an ID that maps to a log entry; no blank screens | P0 | S |
-| [ ] | 60 | Reject malformed server-fn payloads with 400 | Bad input returns 400 instead of a `SerovalDeserializationError` | P0 | S |
+| [x] | 60 | Reject malformed server-fn payloads with 400 | Bad input returns 400 instead of a `SerovalDeserializationError` | P0 | S |
 | [ ] | 61 | Nightly production smoke (GitHub Actions) | A failing route, title, or auth check fails the nightly run | P1 | S |
 | [ ] | 62 | Migration dry-run + documented rollback | Both are tested against a copy before the next schema change | P1 | S |
 | [ ] | 63 | Postgres backup/restore script | A restore into a clean database passes a data check | P1 | S |
@@ -257,7 +257,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | --- | --- | --- | --- | --- | --- |
 | [ ] | 89 | First-run guided tour | ≤ 5 dismissible steps; it never returns unless reset | P1 | S |
 | [ ] | 90 | Local demo conversation + sample prompts | Seeded client-side only, labelled as a demo, and clearable | P1 | S |
-| [ ] | 91 | Capability hints for model-required actions | Disabled actions explain the prerequisite and link to model setup | P0 | S |
+| [x] | 91 | Capability hints for model-required actions | Disabled actions explain the prerequisite and link to model setup | P0 | S |
 | [ ] | 92 | Help drawer + docs deep links | Help is searchable and every link resolves | P1 | S |
 | [ ] | 93 | “Why is it slow?” hardware explainer | Explains the real cause from device/model metadata, not guesses | P1 | S |
 | [ ] | 94 | What's-new / changelog panel | Shows the latest release notes; seen-state stays local | P2 | S |
@@ -311,7 +311,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | 120 | Feature flags + kill switches | Flags work per environment; disabling removes both UI and API path | P0 | M |
+| [x] | 120 | Feature flags + kill switches | Flags work per environment; disabling removes both UI and API path | P0 | M |
 | [ ] | 121 | Provider circuit breaker + fallback chain | A failing provider opens the circuit and the chain falls back cleanly | P0 | M |
 | [ ] | 122 | Concurrency/backpressure for pulls and streams | Caps hold under load and queued work shows a waiting state | P1 | M |
 | [ ] | 123 | DB index + query-plan review | Slow queries have supporting indexes; plans are recorded | P1 | M |

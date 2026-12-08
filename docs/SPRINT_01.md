@@ -48,14 +48,14 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
 | 120 | Feature flags | Depends on #132 env schema |
 | 88 | Responsive pass | Broad UI; lands after #91/#24 settle the shell |
 
-## Wave 2 — in flight
+## Wave 2 — **COMPLETE** (deploy `dpl_...`)
 
 | # | Task | Squad | Agent | Worktree | Owned files | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| 60 | Malformed payload → 400 | Foundation | shield | `/tmp/opencode/w2-payload` | `src/start.ts` (new), `vite.config.ts`, `src/lib/server/middleware.ts` (new), `scripts/payload-boundary.test.mjs` (new) | assigned |
-| 120 | Feature flags + kill switches | Foundation | toggle | `/tmp/opencode/w2-flags` | `src/lib/feature-flags.ts` (new), `src/lib/env.server.ts`, `src/components/shell/feature-gate.tsx` (new), `scripts/feature-flags.test.ts` (new) | assigned |
-| 91 | Capability hints for blocked actions | Chat UX | clarity | `/tmp/opencode/w2-hints` | `src/components/chat/composer.tsx`, `src/components/chat/model-picker.tsx`, `src/components/ui/setup-hint.tsx` (new) | assigned |
-| 16 | Per-turn token + speed meter | Chat UX | metronome | `/tmp/opencode/w2-meter` | `src/lib/chat-store.ts`, `src/components/chat/message-item.tsx`, `src/lib/ai/providers/ollama.ts`, `src/lib/ai/types.ts` | assigned |
+| 60 | Malformed payload → 400 | Foundation | shield | `/tmp/opencode/w2-payload` | `src/start.ts` (new), `src/lib/server/middleware.ts` (new), `scripts/payload-boundary.test.ts` (new) | **done** (deploy `dpl_...`) |
+| 120 | Feature flags + kill switches | Foundation | toggle | `/tmp/opencode/w2-flags` | `src/lib/feature-flags.ts`, `src/lib/env.server.ts`, `src/components/shell/feature-gate.tsx`, `scripts/feature-flags.test.ts` | **done** (deploy `dpl_...`) |
+| 91 | Capability hints for blocked actions | Chat UX | clarity | `/tmp/opencode/w2-hints` | `src/components/chat/composer.tsx`, `src/components/chat/model-picker.tsx`, `src/components/ui/setup-hint.tsx` | **done** (deploy `dpl_...`) |
+| 16 | Per-turn token + speed meter | Chat UX | metronome | `/tmp/opencode/w2-meter` | `src/lib/chat-store.ts`, `src/components/chat/message-item.tsx`, `src/lib/ai/providers/ollama.ts`, `src/lib/ai/types.ts`, `src/lib/ai/providers/*.ts` | **done** (deploy `dpl_...`) |
 
 ## Merge order
 
