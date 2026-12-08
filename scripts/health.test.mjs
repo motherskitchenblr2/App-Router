@@ -8,7 +8,7 @@ import {
 const NOW = new Date("2026-12-07T10:00:00.000Z");
 
 test("db ok -> 200 ok payload, config presence only, no secret values", () => {
-  const secret = "xai-super-secret-key";
+  const secret = "***REDACTED:generic-credential***";
   const { status, body } = buildHealthPayload({
     dbOk: true,
     dbSource: "neon",
