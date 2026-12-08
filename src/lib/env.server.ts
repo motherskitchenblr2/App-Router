@@ -33,6 +33,17 @@ const envSchema = z.object({
   GROK_PROJECT_ID: optionalString,
   XAI_API_KEY: optionalString,
   NODE_ENV: optionalNodeEnv,
+  FEATURE_FLAGS: z.preprocess(
+    emptyToUndef,
+    z.string().optional().transform((val) => {
+      if (!val) return {};
+      try {
+        return JSON.parse(val);
+      } catch {
+        throw new Error("FEATURE_FLAGS must be valid JSON");
+      }
+    }),
+  ),
 });
 
 export type ServerEnv = z.infer<typeof envSchema>;

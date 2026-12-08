@@ -86,15 +86,30 @@ export const MessageItem = memo(function MessageItem({
   }
 
   const thoughtCount = message.reasoning ? 1 : 0;
+  const metrics = (message as any).metrics as { ttftMs: number; tokensPerSecond: number; totalTokens: number; promptTokens?: number } | undefined;
 
   return (
     <div className="group flex animate-fade-up flex-col gap-1">
       {/* Meta chips: what produced this */}
       <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-faint">
         <span className="rounded-md bg-elevated px-1.5 py-0.5 font-mono">{settings.modelId}</span>
-        <span className="rounded-md bg-elevated px-1.5 py-0.5">
-          {Math.ceil(message.content.length / 4)} tok
-        </span>
+        {metrics ? (
+          <>
+            <span className="rounded-md bg-elevated px-1.5 py-0.5 font-mono tabular-nums">
+              {metrics.totalTokens} tok
+            </span>
+            <span className="rounded-md bg-elevated px-1.5 py-0.5 font-mono tabular-nums" title="Time to first token">
+              {metrics.ttftMs}ms TTFT
+            </span>
+            <span className="rounded-md bg-elevated px-1.5 py-0.5 font-mono tabular-nums" title="Tokens per second">
+              {metrics.tokensPerSecond.toFixed(1)} tok/s
+            </span>
+          </>
+        ) : (
+          <span className="rounded-md bg-elevated px-1.5 py-0.5">
+            {Math.ceil(message.content.length / 4)} tok
+          </span>
+        )}
         {thoughtCount > 0 && (
           <button
             type="button"

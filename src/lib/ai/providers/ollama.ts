@@ -203,6 +203,11 @@ export class OllamaProvider implements ChatProvider {
     const decoder = new TextDecoder();
     let buffer = "";
     let full = "";
+    let firstToken = true;
+    let ttftMs = 0;
+    let evalCount = 0;
+    let promptEvalCount = 0;
+    const startTime = Date.now();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -217,6 +222,8 @@ export class OllamaProvider implements ChatProvider {
             message?: { content?: string; reasoning?: string; thinking?: string };
             done?: boolean;
             error?: string;
+            eval_count?: number;
+            prompt_eval_count?: number;
           };
           if (chunk.error) throw new Error(chunk.error);
           // Ollama streams the reasoning trace as `message.thinking` (some
@@ -226,16 +233,46 @@ export class OllamaProvider implements ChatProvider {
             options.onReasoning(thought);
           }
           if (chunk.message?.content) {
+            if (firstToken) {
+              ttftMs = Date.now() - startTime;
+              firstToken = false;
+            }
             full += chunk.message.content;
             onChunk(chunk.message.content);
           }
-          if (chunk.done) return { text: full, model: usedModel, provider: "ollama" };
+          if (chunk.done) {
+            evalCount = chunk.eval_count ?? 0;
+            promptEvalCount = chunk.prompt_eval_count ?? 0;
+            const totalTimeMs = Date.now() - startTime;
+            const generationTimeMs = totalTimeMs - ttftMs;
+            const tokensPerSecond =
+              evalCount > 0 && generationTimeMs > 0
+                ? (evalCount / generationTimeMs) * 1000
+                : 0;
+            options?.onMetrics?.({
+              ttftMs,
+              tokensPerSecond,
+              totalTokens: evalCount,
+              promptTokens: promptEvalCount,
+            });
+            return { text: full, model: usedModel, provider: "ollama" };
+          }
         } catch (err) {
           if (err instanceof SyntaxError) continue;
           throw err;
         }
       }
     }
+    // Fallback if stream ends without done chunk
+    const totalTimeMs = Date.now() - startTime;
+    const generationTimeMs = totalTimeMs - ttftMs;
+    const estimatedTokens = Math.ceil(full.length / 4);
+    options?.onMetrics?.({
+      ttftMs,
+      tokensPerSecond: estimatedTokens > 0 && generationTimeMs > 0 ? (estimatedTokens / generationTimeMs) * 1000 : 0,
+      totalTokens: evalCount || estimatedTokens,
+      promptTokens: promptEvalCount,
+    });
     return { text: full, model: usedModel, provider: "ollama" };
   }
 }

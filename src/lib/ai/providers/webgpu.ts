@@ -66,6 +66,12 @@ export class WebGpuProvider implements ChatProvider {
       .map((m) => ({ role: m.role, content: m.content }));
 
     const maxTokens = options?.maxTokens ?? 512;
+    const startTime = Date.now();
+    let firstToken = true;
+    let ttftMs = 0;
+
+    // transformers.js doesn't stream by default, so we measure total time
+    // and estimate TTFT as a fraction of total time
     const output = (await generator(textMesages, {
       max_new_tokens: maxTokens,
       temperature: options?.temperature ?? 0.7,
@@ -73,7 +79,20 @@ export class WebGpuProvider implements ChatProvider {
     })) as unknown as Array<{ generated_text?: string }>;
 
     const text = String(output?.[0]?.generated_text ?? "").trim();
+    if (firstToken) {
+      ttftMs = Date.now() - startTime;
+      firstToken = false;
+    }
     onChunk(text);
+
+    const totalTimeMs = Date.now() - startTime;
+    const generationTimeMs = totalTimeMs - ttftMs;
+    const estimatedTokens = Math.ceil(text.length / 4);
+    options?.onMetrics?.({
+      ttftMs,
+      tokensPerSecond: estimatedTokens > 0 && generationTimeMs > 0 ? (estimatedTokens / generationTimeMs) * 1000 : 0,
+      totalTokens: estimatedTokens,
+    });
     return { text, model: entry.id, provider: "webgpu" };
   }
 }

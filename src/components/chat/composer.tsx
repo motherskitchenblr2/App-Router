@@ -4,7 +4,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { useChatStore } from "@/lib/chat-store";
 import { useUiStore, NEW_TAB } from "@/lib/ui-store";
 import { ModelPicker } from "@/components/chat/model-picker";
+import { SetupHint } from "@/components/ui/setup-hint";
 import { cn } from "@/lib/utils";
+import { catalogById } from "@/lib/ai/catalog";
+import type { ModelEntry } from "@/lib/ai/types";
 
 interface Attachment {
   name: string;
@@ -12,6 +15,19 @@ interface Attachment {
 }
 
 const THOUGHT_LEVELS = ["off", "low", "medium", "high"] as const;
+
+function getCurrentModel(modelId: string): ModelEntry | null {
+  if (!modelId) return null;
+  return catalogById(modelId) ?? null;
+}
+
+function modelSupportsVision(model: ModelEntry | null): boolean {
+  return model?.modalities.includes("vision") ?? false;
+}
+
+function modelSupportsReasoning(model: ModelEntry | null): boolean {
+  return model?.tags.includes("reasoning") ?? false;
+}
 
 export function Composer() {
   const [text, setText] = useState("");
@@ -34,6 +50,18 @@ export function Composer() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+
+  const currentModel = getCurrentModel(settings.modelId);
+  const hasModel = !!settings.modelId;
+  const supportsVision = modelSupportsVision(currentModel);
+  const supportsReasoning = modelSupportsReasoning(currentModel);
+  const thinkingEnabled = settings.thinking !== "off";
+  const hasAttachments = attachments.length > 0;
+
+  // Hint conditions
+  const showNoModelHint = !hasModel;
+  const showVisionHint = hasAttachments && !supportsVision && hasModel;
+  const showThinkingHint = thinkingEnabled && !supportsReasoning && hasModel;
 
   const resize = () => {
     const el = textareaRef.current;
@@ -196,6 +224,31 @@ export function Composer() {
         <div className="mb-2 rounded-md bg-danger/10 px-3 py-2 text-[11px] text-danger">
           {streamError}
         </div>
+      )}
+
+      {/* Capability hints */}
+      {showNoModelHint && (
+        <SetupHint
+          key="no-model"
+          message="Pick a model first"
+          action={{ label: "Open model picker", href: "/chat" }}
+        />
+      )}
+      {showVisionHint && (
+        <SetupHint
+          key="vision"
+          message="This model doesn't support images"
+          action={{ label: "Choose a vision model", href: "/chat" }}
+          filter="vision"
+        />
+      )}
+      {showThinkingHint && (
+        <SetupHint
+          key="thinking"
+          message="Enable a reasoning model for thinking"
+          action={{ label: "Choose a reasoning model", href: "/chat" }}
+          filter="reasoning"
+        />
       )}
 
       {/* Slash / mention menus */}

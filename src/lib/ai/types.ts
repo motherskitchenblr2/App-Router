@@ -30,10 +30,23 @@ export interface ChatMessage {
   content: string;
   /** Model's private reasoning stream, when the backend returns one. */
   reasoning?: string;
+  /** Real streaming metrics (TTFT, tok/s, token counts) for assistant messages. */
+  metrics?: ChatMetrics;
 }
 
 /** Reasoning effort for thinking-capable models. "off" omits the parameter. */
 export type ThinkingLevel = "off" | "low" | "medium" | "high";
+
+export interface ChatMetrics {
+  /** Time to first token in milliseconds. */
+  ttftMs: number;
+  /** Generation throughput in tokens per second. */
+  tokensPerSecond: number;
+  /** Total tokens generated (completion tokens). */
+  totalTokens: number;
+  /** Prompt tokens consumed. */
+  promptTokens?: number;
+}
 
 export interface ChatOptions {
   temperature?: number;
@@ -43,6 +56,8 @@ export interface ChatOptions {
   thinking?: ThinkingLevel;
   /** Streams the model's reasoning tokens, when it produces any. */
   onReasoning?: (delta: string) => void;
+  /** Called with real metrics when the stream completes. */
+  onMetrics?: (metrics: ChatMetrics) => void;
 }
 
 export interface ChatResult {

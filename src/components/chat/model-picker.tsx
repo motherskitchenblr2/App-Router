@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { Cpu, Loader2 } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useState, useMemo } from "react";
+import { Cpu, Loader2, Filter, X } from "lucide-react";
+import { Link, useSearch } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { useChatStore } from "@/lib/chat-store";
 import {
@@ -11,6 +11,8 @@ import {
 import type { ModelEntry } from "@/lib/ai/types";
 import { Badge } from "@/components/ui/badge";
 
+type ModelFilter = "vision" | "reasoning" | null;
+
 export function ModelPicker() {
   const settings = useChatStore((s) => s.settings);
   const updateSettings = useChatStore((s) => s.updateSettings);
@@ -18,6 +20,15 @@ export function ModelPicker() {
   const [models, setModels] = useState<ModelEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [availability, setAvailability] = useState<Record<string, "ok" | "down">>({});
+  const search = useSearch({ from: "/_app/chat" });
+  const filter = (search as Record<string, string | undefined>)?.filter as ModelFilter | null;
+
+  const filteredModels = useMemo(() => {
+    if (!filter) return models;
+    if (filter === "vision") return models.filter((m) => m.modalities.includes("vision"));
+    if (filter === "reasoning") return models.filter((m) => m.tags.includes("reasoning"));
+    return models;
+  }, [models, filter]);
 
   useEffect(() => {
     if (!open) return;
@@ -118,16 +129,30 @@ export function ModelPicker() {
             </div>
 
             <div className="max-h-72 overflow-y-auto scroll-thin px-1 pb-1">
+              {filter && (
+                <div className="mb-1.5 flex items-center gap-1.5 px-1 text-[10px] text-faint">
+                  <Filter className="h-3 w-3" />
+                  <span>Filtered: {filter === "vision" ? "Vision models" : "Reasoning models"}</span>
+                  <button
+                    type="button"
+                    onClick={() => window.history.replaceState({}, "", "/chat")}
+                    className="ml-auto grid h-5 w-5 place-items-center rounded hover:bg-hover transition-colors"
+                    aria-label="Clear filter"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              )}
               {loading ? (
                 <div className="flex items-center gap-2 px-2 py-4 text-xs text-faint">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading models…
                 </div>
-              ) : models.length === 0 ? (
+              ) : filteredModels.length === 0 ? (
                 <div className="px-2 py-4 text-xs text-faint">
-                  No models found for this source.
+                  {filter ? `No ${filter} models found for this source.` : "No models found for this source."}
                 </div>
               ) : (
-                models.map((m) => {
+                filteredModels.map((m) => {
                   const active = m.id === settings.modelId;
                   return (
                     <button
@@ -146,6 +171,7 @@ export function ModelPicker() {
                             <Badge tone="ok">free</Badge>
                           ) : null}
                           {m.tags.includes("vision") && <Badge tone="accent">vision</Badge>}
+                          {m.tags.includes("reasoning") && <Badge tone="accent">reasoning</Badge>}
                         </div>
                         <div className="truncate text-[10px] text-faint">
                           {m.params} · ~{m.sizeGB}GB · {m.license}

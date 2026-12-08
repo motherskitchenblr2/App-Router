@@ -26,6 +26,16 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
   they touch shared server fns, schema, chat streaming, or browser tooling that
   the vanguard would collide with.
 
+### Wave 3 queue (after Wave 2 merges)
+
+| # | Task | Wait because |
+| --- | --- | --- |
+| 3 | Full-text search | Needs schema decision (Postgres + PGLite parity) |
+| 88 | Responsive pass | Broad UI; lands after #24/#91 settle the shell |
+| 83 | Visual regression | No Playwright browser in sandbox; install + CI design first |
+| 56 | Prompt-injection guardrails | RAG/tools not built yet |
+| 121 | Provider circuit breaker | Needs #16 metrics first |
+
 ### Explicitly deferred with reasons
 
 | # | Task | Wait because |
@@ -38,15 +48,14 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
 | 120 | Feature flags | Depends on #132 env schema |
 | 88 | Responsive pass | Broad UI; lands after #91/#24 settle the shell |
 
-## Wave 2 queue (starts as Wave 1 merges)
+## Wave 2 — in flight
 
-1. #60 payload boundary (Foundation) — after #57 and #132
-2. #120 feature flags (Foundation) — after #132
-3. #91 capability hints (Chat UX) — after #24
-4. #16 token + speed meter (Chat UX) — after #8
-5. #3 full-text search (Data) — migration owner, alone in its wave
-6. #88 responsive pass (Craft) — after #24/#91
-7. #83 visual regression (Craft) — after browser install spike
+| # | Task | Squad | Agent | Worktree | Owned files | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 60 | Malformed payload → 400 | Foundation | shield | `/tmp/opencode/w2-payload` | `src/start.ts` (new), `vite.config.ts`, `src/lib/server/middleware.ts` (new), `scripts/payload-boundary.test.mjs` (new) | assigned |
+| 120 | Feature flags + kill switches | Foundation | toggle | `/tmp/opencode/w2-flags` | `src/lib/feature-flags.ts` (new), `src/lib/env.server.ts`, `src/components/shell/feature-gate.tsx` (new), `scripts/feature-flags.test.ts` (new) | assigned |
+| 91 | Capability hints for blocked actions | Chat UX | clarity | `/tmp/opencode/w2-hints` | `src/components/chat/composer.tsx`, `src/components/chat/model-picker.tsx`, `src/components/ui/setup-hint.tsx` (new) | assigned |
+| 16 | Per-turn token + speed meter | Chat UX | metronome | `/tmp/opencode/w2-meter` | `src/lib/chat-store.ts`, `src/components/chat/message-item.tsx`, `src/lib/ai/providers/ollama.ts`, `src/lib/ai/types.ts` | assigned |
 
 ## Merge order
 

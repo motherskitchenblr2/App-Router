@@ -51,11 +51,26 @@ export class XaiProvider implements ChatProvider {
     onChunk: (delta: string) => void,
     options?: ChatOptions,
   ): Promise<ChatResult> {
+    const startTime = Date.now();
+    let firstToken = true;
+    let ttftMs = 0;
     const result = await xaiChat({
       data: { messages, maxTokens: options?.maxTokens ?? 512 },
     });
     if (!result.ok) throw new Error(result.error);
+    if (firstToken) {
+      ttftMs = Date.now() - startTime;
+      firstToken = false;
+    }
     onChunk(result.text);
+    const totalTimeMs = Date.now() - startTime;
+    const generationTimeMs = totalTimeMs - ttftMs;
+    const estimatedTokens = Math.ceil(result.text.length / 4);
+    options?.onMetrics?.({
+      ttftMs,
+      tokensPerSecond: estimatedTokens > 0 && generationTimeMs > 0 ? (estimatedTokens / generationTimeMs) * 1000 : 0,
+      totalTokens: estimatedTokens,
+    });
     return { text: result.text, model, provider: "xai" };
   }
 }

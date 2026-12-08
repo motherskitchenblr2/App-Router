@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { ChatMessage, ProviderId } from "@/lib/ai/types";
+import type { ChatMessage, ProviderId, ChatMetrics } from "@/lib/ai/types";
 import { getProvider, loadSettings, saveSettings, type AiSettings } from "@/lib/ai";
 import {
   clearWorkspace as clearWorkspaceFn,
@@ -161,6 +161,7 @@ export const useChatStore = create<ChatStore>((set, get) => ({
 
     abortController = new AbortController();
     const provider = getProvider(settings.providerId);
+    let pendingMetrics: ChatMetrics | null = null;
     try {
       const result = await provider.chat(
         settings.modelId,
@@ -191,6 +192,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
               return { messages: msgs };
             });
           },
+          onMetrics: (metrics) => {
+            pendingMetrics = metrics;
+          },
         },
       );
 
@@ -199,9 +203,9 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         const last = msgs[msgs.length - 1];
         const finalText = result.text || "(empty response)";
         if (last?.role === "assistant") {
-          msgs[msgs.length - 1] = { ...last, content: finalText };
+          msgs[msgs.length - 1] = { ...last, content: finalText, metrics: pendingMetrics ?? undefined };
         } else {
-          msgs.push({ role: "assistant", content: finalText });
+          msgs.push({ role: "assistant", content: finalText, metrics: pendingMetrics ?? undefined });
         }
         return { messages: msgs, streaming: false };
       });

@@ -119,6 +119,9 @@ export class OpenAiCompatibleProvider implements ChatProvider {
     const decoder = new TextDecoder();
     let buffer = "";
     let full = "";
+    let firstToken = true;
+    let ttftMs = 0;
+    const startTime = Date.now();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
@@ -129,17 +132,47 @@ export class OpenAiCompatibleProvider implements ChatProvider {
         buffer = buffer.slice(idx + 1);
         if (!line.startsWith("data:")) continue;
         const payload = line.slice(5).trim();
-        if (payload === "[DONE]") return { text: full, model, provider: "openai-compatible" };
+        if (payload === "[DONE]") {
+          const totalTimeMs = Date.now() - startTime;
+          const generationTimeMs = totalTimeMs - ttftMs;
+          const estimatedTokens = Math.ceil(full.length / 4);
+          options?.onMetrics?.({
+            ttftMs,
+            tokensPerSecond: estimatedTokens > 0 && generationTimeMs > 0 ? (estimatedTokens / generationTimeMs) * 1000 : 0,
+            totalTokens: estimatedTokens,
+          });
+          return { text: full, model, provider: "openai-compatible" };
+        }
         try {
           const json = JSON.parse(payload) as {
             choices?: { delta?: { content?: string } }[];
             error?: { message?: string };
+            usage?: { completion_tokens?: number; prompt_tokens?: number };
           };
           if (json.error?.message) throw new Error(json.error.message);
           const delta = json.choices?.[0]?.delta?.content;
           if (delta) {
+            if (firstToken) {
+              ttftMs = Date.now() - startTime;
+              firstToken = false;
+            }
             full += delta;
             onChunk(delta);
+          }
+          // Some OpenAI-compatible servers include usage in the final chunk
+          if (json.usage?.completion_tokens) {
+            const totalTimeMs = Date.now() - startTime;
+            const generationTimeMs = totalTimeMs - ttftMs;
+            const tokensPerSecond =
+              json.usage.completion_tokens > 0 && generationTimeMs > 0
+                ? (json.usage.completion_tokens / generationTimeMs) * 1000
+                : 0;
+            options?.onMetrics?.({
+              ttftMs,
+              tokensPerSecond,
+              totalTokens: json.usage.completion_tokens,
+              promptTokens: json.usage.prompt_tokens,
+            });
           }
         } catch (err) {
           if (err instanceof SyntaxError) continue;
@@ -147,6 +180,15 @@ export class OpenAiCompatibleProvider implements ChatProvider {
         }
       }
     }
+    // Fallback
+    const totalTimeMs = Date.now() - startTime;
+    const generationTimeMs = totalTimeMs - ttftMs;
+    const estimatedTokens = Math.ceil(full.length / 4);
+    options?.onMetrics?.({
+      ttftMs,
+      tokensPerSecond: estimatedTokens > 0 && generationTimeMs > 0 ? (estimatedTokens / generationTimeMs) * 1000 : 0,
+      totalTokens: estimatedTokens,
+    });
     return { text: full, model, provider: "openai-compatible" };
   }
 }
