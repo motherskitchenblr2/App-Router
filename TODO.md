@@ -78,6 +78,26 @@ These apply to every feature, including P2:
 
 ---
 
+
+
+---
+
+## Phase summary
+
+| Phase | Waves | Features | Focus |
+| --- | --- | --- | --- |
+| **Phase 1** | Wave 1 | 4 (P0) | Trust foundation: health, env, palette, workspace reset |
+| **Phase 2** | Wave 2 | 4 (P0) | Hardening: payload boundary, feature flags, capability hints, metrics |
+| **Phase 3** | Waves 3A–3E | 80+ (P0/P1) | Data schema, Craft/A11y, CI/Perf, Trust, Chat UX depth |
+| **Phase 4** | — | 37 (P2) | Big bets: collaboration, MCP, plugins, i18n, canary |
+
+**Wave 3A (Data, sequential):** #3, #1, #2, #5, #6, #7, #10
+**Wave 3B (Craft/A11y, parallel):** #88, #71, #75, #72, #73, #83, #76
+**Wave 3C (CI/Perf, parallel):** #65, #66, #67, #68, #70, #83 (after install), #134, #136
+**Wave 3D (Trust, sequential):** #49, #50, #51, #121, #56, #122, #123, #125
+**Wave 3E (Chat UX, parallel):** #11–30, #19, #31–42, #43–48, #101–119, #126–131
+
+
 ## Progress at a glance
 
 | Priority | Features | Share |
@@ -113,7 +133,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 ---
 
-## A. Workspace & conversation data (10)
+## A. Workspace & conversation data (10) — **Wave 3A**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -128,7 +148,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 9 | Per-workspace quota meter (messages, storage) | Usage is visible and writes are blocked at the cap with a human explanation | P1 | M |
 | [ ] | 10 | Audit log for destructive actions (delete/fork/clear) | Each entry records action, actor (`shared` while auth is off), and timestamp | P2 | M |
 
-## B. Chat & agent experience (20)
+## B. Chat & agent experience (20) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -153,7 +173,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 29 | Background task queue with resume after reload | Pulls and runs survive navigation/reload and resume from the last step | P2 | L |
 | [ ] | 30 | Chat templates (summarize, review, ELI5, extract) | One click inserts an editable prompt, never an auto-send | P1 | S |
 
-## C. Model & provider management (12)
+## C. Model & provider management (12) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -170,7 +190,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 41 | Per-model default params (temperature/top_p/context) | Defaults save per model and apply to new runs | P1 | S |
 | [ ] | 42 | Provider health history (success rate, latency) | A chart shows both metrics per provider over recent runs | P2 | M |
 
-## D. Device Adviser (6)
+## D. Device Adviser (6) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -181,7 +201,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 47 | Thermal/battery-aware recommendation | Advice degrades when the platform exposes battery/thermal limits | P2 | M |
 | [ ] | 48 | Saved multi-device profiles | Profiles persist locally and are switchable by name | P2 | M |
 
-## E. Security, privacy & governance (8)
+## E. Security, privacy & governance (8) — **Wave 3D**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -194,7 +214,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 55 | Per-workspace isolation test suite | Cross-workspace reads and writes are denied in tests | P1 | M |
 | [ ] | 56 | Prompt-injection guardrails for RAG/tools | Untrusted content is flagged and tool use still requires consent | P1 | M |
 
-## F. Reliability & observability (8)
+## F. Reliability & observability (8) — **Wave 3D**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -207,7 +227,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 63 | Postgres backup/restore script | A restore into a clean database passes a data check | P1 | S |
 | [ ] | 64 | Canary preview alias + manual promote | The alias stays stable until a human promotes it | P2 | M |
 
-## G. Performance, PWA & offline (6)
+## G. Performance, PWA & offline (6) — **Wave 3C**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -218,7 +238,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 69 | Install prompt + app shortcuts | Installed app offers shortcuts that deep-link into routes | P2 | S |
 | [ ] | 70 | Offline draft persistence | A half-written prompt survives reload and offline | P1 | S |
 
-## H. Accessibility & UX polish (6)
+## H. Accessibility & UX polish (6) — **Wave 3B**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -229,7 +249,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 75 | Empty/error/skeleton state pass | Every route has all three states, with no dead ends | P1 | S |
 | [ ] | 76 | i18n scaffolding (English + one locale) | Shell strings come from catalogs; no hardcoded copy in the frame | P2 | M |
 
-## I. Collaboration & extensibility (6)
+## I. Collaboration & extensibility (6) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -240,7 +260,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 81 | CLI companion (`app-router chat`) | Streams through the configured provider from a terminal | P2 | M |
 | [ ] | 82 | MCP client/server for local tools and conversations | A local MCP server connects; conversations are exposed read-only | P2 | L |
 
-## J. Design craft & UI system (6)
+## J. Design craft & UI system (6) — **Wave 3B**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -251,7 +271,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 87 | State illustration set (empty/error/offline) + skeletons | All three states share one visual language across routes | P1 | S |
 | [ ] | 88 | Responsive pass: tablet, ultrawide, safe areas, split view | Usable from 360 px to ultrawide; notches and split view are honoured | P0 | M |
 
-## K. Onboarding & in-app help (6)
+## K. Onboarding & in-app help (6) — **Wave 3B**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -262,7 +282,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 93 | “Why is it slow?” hardware explainer | Explains the real cause from device/model metadata, not guesses | P1 | S |
 | [ ] | 94 | What's-new / changelog panel | Shows the latest release notes; seen-state stays local | P2 | S |
 
-## L. Mobile & input (6)
+## L. Mobile & input (6) — **Wave 3B**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -273,7 +293,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 99 | Web Share target + share-to-app (PWA) | Installed app appears in the share sheet and imports text/URLs | P1 | M |
 | [ ] | 100 | File open handler (.md/.json/.txt) | Opening a supported file starts the import/attach flow | P2 | S |
 
-## M. Content & productivity (6)
+## M. Content & productivity (6) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -284,7 +304,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 105 | Regeneration diff view | Old and new answers compare inline; the user chooses what to keep | P2 | M |
 | [ ] | 106 | Thread outline + jump-to-message | User turns and headings jump to the right scroll position | P2 | S |
 
-## N. Interoperability & integrations (6)
+## N. Interoperability & integrations (6) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -295,7 +315,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 111 | OpenAPI schema + typed client SDK | The schema generates from server fns and the SDK compiles | P2 | M |
 | [ ] | 112 | Embeddable read-only chat widget | An iframe snippet renders a curated share safely | P2 | M |
 
-## O. AI quality & evaluation (7)
+## O. AI quality & evaluation (7) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -307,7 +327,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 118 | Answer length presets (brief/standard/detailed) | The preset changes output predictably and persists per thread | P2 | S |
 | [ ] | 119 | Self-critique / rubric pass (opt-in) | A second pass critiques and revises; the user can reject it | P2 | M |
 
-## P. Ops hardening & scale (6)
+## P. Ops hardening & scale (6) — **Wave 3D**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -318,7 +338,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 124 | Load test script + performance baseline | Script reproduces the documented p95 at target concurrency | P2 | M |
 | [ ] | 125 | Log redaction + retention purge job | Secrets/PII are masked and old logs/data are purged on schedule | P1 | M |
 
-## Q. Community, docs & growth (6)
+## Q. Community, docs & growth (6) — **Wave 3E**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
@@ -329,7 +349,7 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 130 | Guides/docs section | Covers the top tasks and is searchable | P2 | M |
 | [ ] | 131 | Contributor guide + issue/PR templates | A newcomer can run, test, and submit without asking | P1 | S |
 
-## R. Developer experience (5)
+## R. Developer experience (5) — **Wave 3C**
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
