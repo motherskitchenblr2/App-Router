@@ -361,6 +361,31 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 ---
 
+
+
+---
+
+## S. India Web Compliance (DPDP 2023 + IT Act + Consumer Protection)
+
+| Done | # | Feature | Done when | P | Effort |
+| --- | --- | --- | --- | --- | --- |
+| [ ] | 133 | Privacy Policy page (`/privacy`) | DPDP §8 notice live; linked in footer & login | P0 | S |
+| [ ] | 134 | Terms of Service page (`/terms`) | Clickwrap on first visit; governing law India; grievance officer named | P0 | S |
+| [ ] | 135 | Grievance Officer page (`/grievance`) | Contact form + 24h/15d SLA published; officer India-resident | P0 | S |
+| [ ] | 136 | Cookie / Consent banner | Granular toggles per purpose (analytics, cloud, device scan); withdrawable | P0 | M |
+| [ ] | 137 | Retention policy + user-controlled TTL | Published in Privacy Policy; per-conversation expiry UI | P1 | M |
+| [ ] | 138 | Export / Import for Access + Portability | #5/#6 implemented; one-click JSON/MD download | P1 | M |
+| [ ] | 139 | Selective erasure + verification | Per-conversation delete with confirmation; audit log | P1 | S |
+| [ ] | 140 | Age gate + parental consent (if <18) | Age check on first visit; verifiable parental consent flow | P1 | M |
+| [ ] | 141 | Cross-border transfer addendum | Neon region, xAI SCCs documented in Privacy Policy | P1 | S |
+| [ ] | 142 | Breach notification runbook | 72h DPB + user notification tested | P1 | M |
+| [ ] | 143 | Accessibility statement (WCAG 2.1 AA) | Published at `/accessibility`; audited | P1 | S |
+| [ ] | 144 | Fix login copy ("Sign in to sync" when auth off) | Copy guarded by `authEnabled` or removed | P0 | S |
+| [ ] | 145 | Cloud provider cost warning | Visible notice before xAI call: "paid key, leaves device" | P0 | S |
+| [ ] | 146 | Legal links in settings/footer | Settings dialog + footer link to `/privacy`, `/terms`, `/grievance` | P0 | S |
+| [ ] | 147 | CI gate: `npm run check:legal` | Fails if required legal routes missing or links broken | P1 | S |
+
+
 ## Rollout
 
 | Phase | Scope | Features | Exit gate |
