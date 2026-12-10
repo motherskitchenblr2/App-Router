@@ -1,11 +1,14 @@
 import type { ChatMessage, ChatOptions, ChatProvider, ChatResult, ModelEntry, ProviderInfo } from "../types";
 import { xaiChat, xaiStatus } from "@/lib/server/cloud";
+import { toast } from "sonner";
 
 /**
  * xAI cloud provider — OPT-IN and rate-capped. Listed last, clearly labelled,
  * and only used when the user explicitly selects it. Guardrails: max_tokens
  * capped server-side, no automatic calls, flagged as non-open-source.
  */
+let xaiWarningShown = false;
+
 export class XaiProvider implements ChatProvider {
   readonly info: ProviderInfo = {
     id: "xai",
@@ -51,6 +54,13 @@ export class XaiProvider implements ChatProvider {
     onChunk: (delta: string) => void,
     options?: ChatOptions,
   ): Promise<ChatResult> {
+    if (!xaiWarningShown) {
+      xaiWarningShown = true;
+      toast.warning(
+        "This uses the app owner's paid xAI key — your prompt leaves this device.",
+        { duration: 6000, id: "xai-cloud-warning" },
+      );
+    }
     const startTime = Date.now();
     let firstToken = true;
     let ttftMs = 0;

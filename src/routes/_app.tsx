@@ -6,6 +6,7 @@ import { BrandMark, SidebarContent } from "@/components/shell/sidebar";
 import { Titlebar } from "@/components/shell/titlebar";
 import { SettingsDialog } from "@/components/shell/settings-dialog";
 import { CommandPalette } from "@/components/shell/command-palette";
+import { SharedWorkspaceNotice } from "@/components/ui/shared-workspace-notice";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useUiStore } from "@/lib/ui-store";
@@ -37,6 +38,10 @@ function AppLayout() {
       <Titlebar
         onOpenMobileNav={() => setMobileNav(true)}
         onOpenCommandPalette={() => setPaletteOpen(true)}
+      />
+
+      <SharedWorkspaceNotice
+        action={{ label: "Learn more", href: "/privacy" }}
       />
 
       <div className="flex min-h-0 flex-1">

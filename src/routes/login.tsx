@@ -19,7 +19,7 @@ function Login() {
           <h1 className="mt-4 text-2xl font-semibold tracking-tight">App Router</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Free, open-source AI that runs on <span className="text-ink">your</span> device.
-            Sign in to sync conversations across machines.
+            {authEnabled ? "Sign in to sync conversations across machines." : "Running in shared prototype mode — all visitors see the same workspace."}
           </p>
         </div>
 
