@@ -354,10 +354,10 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
 | [x] | 132 | Typed env schema validated at boot | A missing/invalid var fails fast with a readable message | P0 | S |
-| [ ] | 133 | Demo seed script | One command seeds deterministic demo data | P1 | S |
-| [ ] | 134 | Migration generator + drift check | Schema drift fails CI before deployment | P1 | S |
-| [ ] | 135 | API contract tests for server fns | Every server fn has valid and invalid input tests | P1 | M |
-| [ ] | 136 | Pre-commit hooks + release notes automation | Hooks run format/lint/typecheck; release notes generate per deploy | P1 | S |
+| [x] | 133 | Demo seed script | One command seeds deterministic demo data | P1 | S |
+| [x] | 134 | Migration generator + drift check | Schema drift fails CI before deployment | P1 | S |
+| [x] | 135 | API contract tests for server fns | Every server fn has valid and invalid input tests | P1 | M |
+| [x] | 136 | Pre-commit hooks + release notes automation | Hooks run format/lint/typecheck; release notes generate per deploy | P1 | S |
 
 ---
 
@@ -369,10 +369,10 @@ acceptance criteria. Features **83–136** are new in this global pass.
 
 | Done | # | Feature | Done when | P | Effort |
 | --- | --- | --- | --- | --- | --- |
-| [ ] | 133 | Privacy Policy page (`/privacy`) | DPDP §8 notice live; linked in footer & login | P0 | S |
-| [ ] | 134 | Terms of Service page (`/terms`) | Clickwrap on first visit; governing law India; grievance officer named | P0 | S |
-| [ ] | 135 | Grievance Officer page (`/grievance`) | Contact form + 24h/15d SLA published; officer India-resident | P0 | S |
-| [ ] | 136 | Cookie / Consent banner | Granular toggles per purpose (analytics, cloud, device scan); withdrawable | P0 | M |
+| [x] | 133 | Privacy Policy page (`/privacy`) | DPDP §8 notice live; linked in footer & login | P0 | S |
+| [x] | 134 | Terms of Service page (`/terms`) | Clickwrap on first visit; governing law India; grievance officer named | P0 | S |
+| [x] | 135 | Grievance Officer page (`/grievance`) | Contact form + 24h/15d SLA published; officer India-resident | P0 | S |
+| [x] | 136 | Cookie / Consent banner | Granular toggles per purpose (analytics, cloud, device scan); withdrawable | P0 | M |
 | [ ] | 137 | Retention policy + user-controlled TTL | Published in Privacy Policy; per-conversation expiry UI | P1 | M |
 | [ ] | 138 | Export / Import for Access + Portability | #5/#6 implemented; one-click JSON/MD download | P1 | M |
 | [ ] | 139 | Selective erasure + verification | Per-conversation delete with confirmation; audit log | P1 | S |
@@ -380,9 +380,9 @@ acceptance criteria. Features **83–136** are new in this global pass.
 | [ ] | 141 | Cross-border transfer addendum | Neon region, xAI SCCs documented in Privacy Policy | P1 | S |
 | [ ] | 142 | Breach notification runbook | 72h DPB + user notification tested | P1 | M |
 | [ ] | 143 | Accessibility statement (WCAG 2.1 AA) | Published at `/accessibility`; audited | P1 | S |
-| [ ] | 144 | Fix login copy ("Sign in to sync" when auth off) | Copy guarded by `authEnabled` or removed | P0 | S |
-| [ ] | 145 | Cloud provider cost warning | Visible notice before xAI call: "paid key, leaves device" | P0 | S |
-| [ ] | 146 | Legal links in settings/footer | Settings dialog + footer link to `/privacy`, `/terms`, `/grievance` | P0 | S |
+| [x] | 144 | Fix login copy ("Sign in to sync" when auth off) | Copy guarded by `authEnabled` or removed | P0 | S |
+| [x] | 145 | Cloud provider cost warning | Visible notice before xAI call: "paid key, leaves device" | P0 | S |
+| [x] | 146 | Legal links in settings/footer | Settings dialog + footer link to `/privacy`, `/terms`, `/grievance` | P0 | S |
 | [ ] | 147 | CI gate: `npm run check:legal` | Fails if required legal routes missing or links broken | P1 | S |
 
 

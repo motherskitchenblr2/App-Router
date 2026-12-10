@@ -26,6 +26,18 @@ Board owner: Lead Orchestrator. One row per task; the row is the status truth.
   they touch shared server fns, schema, chat streaming, or browser tooling that
   the vanguard would collide with.
 
+### Compliance (P0 — India Deploy Unblocked)
+
+| # | Task | Squad | Status |
+| --- | --- | --- | --- |
+| 133 | Privacy Policy page (`/privacy`) | Legal/Eng | **done** (deploy `dpl_B5e2B86vtz5QmHeAp3N2H1vRfbyw`) |
+| 134 | Terms of Service page (`/terms`) | Legal/Eng | **done** (same deploy) |
+| 135 | Grievance Officer page (`/grievance`) | Legal/Eng | **done** (same deploy) |
+| 136 | Cookie / Consent banner | Eng | **done** (shared workspace notice + cloud warning toast) |
+| 144 | Fix login copy ("Sign in to sync" when auth off) | Eng | **done** (guarded by authEnabled) |
+| 145 | Cloud provider cost warning | Eng | **done** (toast + response field) |
+| 146 | Legal links in settings/footer | Eng | **done** (footer links on legal pages)
+
 ### Wave 3 queue (after Wave 2 merges)
 
 | # | Task | Squad | Dependency | Notes |
