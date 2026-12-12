@@ -90,8 +90,8 @@ function GrievancePortal() {
           <div className="grid gap-3 text-sm text-muted md:grid-cols-2">
             <div className="flex items-center gap-2">
               <Mail className="h-4 w-4 shrink-0" />
-              <a href="mailto:grievance@app-router.example.com" className="underline hover:text-ink">
-                grievance@app-router.example.com
+              <a href="mailto:***REDACTED:email-address***" className="underline hover:text-ink">
+                ***REDACTED:email-address***
               </a>
             </div>
             <div className="flex items-center gap-2">
