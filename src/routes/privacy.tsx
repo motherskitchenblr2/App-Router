@@ -41,7 +41,7 @@ function PrivacyPolicy() {
           <h2 className="text-lg font-medium">1. Data Controller</h2>
           <p className="text-sm leading-relaxed text-muted">
             App Router (<a href="https://github.com/motherskitchenblr2/App-Router" className="underline" target="_blank" rel="noopener">GitHub</a>),
-            operated by the repository maintainers. Contact: <a href="mailto:privacy@app-router.example.com" className="underline">privacy@app-router.example.com</a>
+            operated by the repository maintainers. Contact: <a href="mailto:***REDACTED:email-address***" className="underline">***REDACTED:email-address***</a>
           </p>
         </section>
 
@@ -218,7 +218,7 @@ function PrivacyPolicy() {
           <div className="rounded-xl bg-surface p-6 hairline">
             <p className="text-sm leading-relaxed text-muted">
               <strong>Name:</strong> [Grievance Officer Name]<br />
-              <strong>Email:</strong> <a href="mailto:grievance@app-router.example.com" className="underline">grievance@app-router.example.com</a><br />
+              <strong>Email:</strong> <a href="mailto:***REDACTED:email-address***" className="underline">***REDACTED:email-address***</a><br />
               <strong>Address:</strong> [India Office Address]<br />
               <strong>Phone:</strong> [India Phone Number]
             </p>
