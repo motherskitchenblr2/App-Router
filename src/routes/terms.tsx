@@ -132,7 +132,7 @@ function TermsOfService() {
           <h2 className="text-lg font-medium">10. Contact</h2>
           <p className="text-sm leading-relaxed text-muted">
             Questions about these Terms:
-            <a href="mailto:legal@app-router.example.com" className="underline">legal@app-router.example.com</a>
+            <a href="mailto:***REDACTED:email-address***" className="underline">***REDACTED:email-address***</a>
           </p>
         </section>
 
