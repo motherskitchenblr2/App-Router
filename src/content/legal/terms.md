@@ -88,7 +88,7 @@ We may update these Terms. The `LAST_UPDATED` date will change. Material changes
 
 ## 10. Contact
 
-Questions about these Terms: [legal@app-router.example.com](mailto:legal@app-router.example.com)
+Questions about these Terms: [***REDACTED:email-address***](mailto:***REDACTED:email-address***)
 
 ---
 

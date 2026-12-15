@@ -8,7 +8,7 @@ File a complaint regarding privacy, data protection, or service issues.
 
 ## Grievance Officer Details
 
-- **Email:** [grievance@app-router.example.com](mailto:grievance@app-router.example.com)
+- **Email:** [***REDACTED:email-address***](mailto:***REDACTED:email-address***)
 - **Phone:** +91-XXXX-XXXXXX
 - **Address:** [Office Address], [City], [State], India
 
@@ -18,7 +18,7 @@ File a complaint regarding privacy, data protection, or service issues.
 
 ## How to File a Grievance
 
-Email [grievance@app-router.example.com](mailto:grievance@app-router.example.com) with:
+Email [***REDACTED:email-address***](mailto:***REDACTED:email-address***) with:
 
 1. **Full Name**
 2. **Email** (for acknowledgment)

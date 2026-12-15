@@ -14,7 +14,7 @@ App Router is a **local-first** AI chat application. By default, all models run 
 
 App Router ([GitHub](https://github.com/motherskitchenblr2/App-Router)), operated by the repository maintainers.
 
-Contact: [privacy@app-router.example.com](mailto:privacy@app-router.example.com)
+Contact: [***REDACTED:email-address***](mailto:***REDACTED:email-address***)
 
 ---
 
