@@ -12,7 +12,7 @@ test("parseEnv accepts empty env (missing optional vars are fine)", () => {
 
 test("parseEnv accepts a valid env", () => {
   const parsed = parseEnv({
-    DATABASE_URL: "postgres://user:pass@localhost:5432/app",
+    DATABASE_URL: "***REDACTED:database-url-with-password***",
     BETTER_AUTH_URL: "https://app.example.com",
     GROK_AUTH_ISSUER: "https://issuer.example.com",
     GROK_GATE_ORIGIN: "https://gate.example.com",
@@ -22,7 +22,7 @@ test("parseEnv accepts a valid env", () => {
     XAI_API_KEY: "secret-key",
     NODE_ENV: "production",
   });
-  assert.equal(parsed.DATABASE_URL, "postgres://user:pass@localhost:5432/app");
+  assert.equal(parsed.DATABASE_URL, "***REDACTED:database-url-with-password***");
   assert.equal(parsed.VITE_AUTH_ENABLED, "false");
   assert.equal(parsed.NODE_ENV, "production");
 });
@@ -59,7 +59,7 @@ test("parseEnv throws readable aggregated error for invalid values", () => {
 });
 
 test("parseEnv never includes secret values in errors", () => {
-  const secret = "super-secret-token-DO-NOT-LEAK";
+  const secret = "***REDACTED:generic-credential***";
   try {
     parseEnv({
       GROK_CONNECTORS_URL: secret,
