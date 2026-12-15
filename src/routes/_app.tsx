@@ -6,7 +6,7 @@ import { BrandMark, SidebarContent } from "@/components/shell/sidebar";
 import { Titlebar } from "@/components/shell/titlebar";
 import { SettingsDialog } from "@/components/shell/settings-dialog";
 import { CommandPalette } from "@/components/shell/command-palette";
-import { SharedWorkspaceNotice } from "@/components/ui/shared-workspace-notice";
+import { DismissibleBanner } from "@/components/ui/dismissible-banner";
 import { RedirectToSignIn } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { useUiStore } from "@/lib/ui-store";
@@ -29,7 +29,6 @@ function AppLayout() {
   const { user, isPending } = useCurrentUserState();
   const sidebarOpen = useUiStore((s) => s.sidebarOpen);
 
-  // Gate: wait for the session to resolve, then redirect signed-out visitors.
   if (isPending) return <Splash />;
   if (!user) return <RedirectToSignIn />;
 
@@ -40,12 +39,15 @@ function AppLayout() {
         onOpenCommandPalette={() => setPaletteOpen(true)}
       />
 
-      <SharedWorkspaceNotice
+      <DismissibleBanner
+        key="shared-workspace"
+        variant="info"
+        persistent
+        message="This is a shared prototype workspace. All visitors see the same conversations — do not paste personal or sensitive data."
         action={{ label: "Learn more", href: "/privacy" }}
       />
 
       <div className="flex min-h-0 flex-1">
-        {/* Desktop sidebar */}
         <aside
           className={cn(
             "hidden w-60 shrink-0 border-r border-line transition-[width] duration-150 md:block",
@@ -55,7 +57,6 @@ function AppLayout() {
           <SidebarContent />
         </aside>
 
-        {/* Mobile drawer */}
         {mobileNav && (
           <div className="fixed inset-0 z-40 flex md:hidden">
             <div

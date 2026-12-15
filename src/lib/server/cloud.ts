@@ -52,11 +52,7 @@ export const xaiStatus = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async () => {
     const configured = Boolean(process.env.XAI_API_KEY);
-    return {
-      configured,
-      model: CLOUD_MODEL,
-      warning: "This uses the app owner's paid xAI key — your prompt leaves this device.",
-    };
+    return { configured, model: CLOUD_MODEL };
   });
 
 export const xaiChat = createServerFn({ method: "POST" })
@@ -105,11 +101,7 @@ export const xaiChat = createServerFn({ method: "POST" })
         choices?: { message?: { content?: string } }[];
       };
       const text = body.choices?.[0]?.message?.content ?? "";
-      return {
-        ok: true as const,
-        text,
-        warning: "This response was generated using the app owner's paid xAI key — your conversation left this device.",
-      };
+      return { ok: true as const, text };
     } catch (err) {
       return {
         ok: false as const,
